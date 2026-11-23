@@ -54,13 +54,13 @@ const EXTRA_DRINK_PRICE = 2000;
 
 const liquors750 = [
   { id: 'baileys-750', name: 'Baileys Artesanal', description: 'Botella grande de 750 ml.', image: 'licor-baileys.png', options: [{ label: '1 botella · 750 ml', price: 14000 }, { label: '2 botellas · 750 ml c/u', price: 26000 }] },
-  { id: 'ponche-crema-750', name: 'Ponche Crema', description: 'Tradicional venezolano, ideal para disfrutar bien frío.', image: 'licor-ponche-crema.png', options: [{ label: '1 botella · 750 ml', price: 12000 }, { label: '2 botellas · 750 ml c/u', price: 22000 }] },
+  { id: 'ponche-crema-750', name: 'Ponche Crema', description: 'Tradicional venezolano, ideal para disfrutar bien frío.', image: 'ponche-grande-2026.png', options: [{ label: '1 botella · 750 ml', price: 12000 }, { label: '2 botellas · 750 ml c/u', price: 22000 }] },
   { id: 'miche-durazno-750', name: 'Miche Andino de Durazno', description: 'Licor artesanal sabor durazno.', image: 'licor-miche-andino.png', options: [{ label: '1 botella · 750 ml', price: 13000 }, { label: '2 botellas · 750 ml c/u', price: 25000 }] },
   { id: 'miche-frutilla-750', name: 'Miche Andino de Frutilla', description: 'Licor artesanal sabor frutilla.', image: 'licor-miche-andino.png', options: [{ label: '1 botella · 750 ml', price: 14000 }, { label: '2 botellas · 750 ml c/u', price: 26000 }] }
 ];
 const liquors350 = [
   { id: 'baileys-350', name: 'Baileys Artesanal', description: 'Presentación chica de 350 ml.', image: 'baileys-350.png', options: [{ label: '1 botella · 350 ml', price: 7000 }, { label: '2 botellas · 350 ml c/u', price: 13000 }] },
-  { id: 'ponche-crema-350', name: 'Ponche Crema', description: 'Tradicional venezolano en botella de 350 ml.', image: 'ponche-350.png', options: [{ label: '1 botella · 350 ml', price: 7000 }, { label: '2 botellas · 350 ml c/u', price: 13000 }] },
+  { id: 'ponche-crema-350', name: 'Ponche Crema', description: 'Tradicional venezolano en botella de 350 ml.', image: 'ponche-chico-2026.png', options: [{ label: '1 botella · 350 ml', price: 7000 }, { label: '2 botellas · 350 ml c/u', price: 13000 }] },
   { id: 'miche-durazno-350', name: 'Miche Andino de Durazno', description: 'Licor artesanal sabor durazno, 350 ml.', image: 'miche-350.png', options: [{ label: '1 botella · 350 ml', price: 6000 }, { label: '2 botellas · 350 ml c/u', price: 11000 }] },
   { id: 'miche-frutilla-350', name: 'Miche Andino de Frutilla', description: 'Licor artesanal sabor frutilla, 350 ml.', image: 'miche-350.png', options: [{ label: '1 botella · 350 ml', price: 7000 }, { label: '2 botellas · 350 ml c/u', price: 13000 }] }
 ];

@@ -2,29 +2,29 @@ const currency = new Intl.NumberFormat('es-AR', { style: 'currency', currency: '
 const DISCOUNT_MINIMUM_DESSERTS = 4;
 
 const products = [
-  { id: 'marquesa-chocolate', name: 'Marquesa de Chocolate', description: 'Postre 100% venezolano.', image: 'products/marquesa-chocolate.jpeg', price: 5500, discountEligible: true },
-  { id: 'marquesa-dulce-leche', name: 'Marquesa de Dulce de Leche', description: 'Dulce de leche, galletitas y muchísimo amor.', image: 'products/marquesa-dulce-leche.jpeg', price: 4000, discountEligible: true },
-  { id: 'marquesa-limon', name: 'Marquesa de Pie de Limón', description: 'Fresca, cítrica y suave.', image: 'products/marquesa-limon.jpeg', price: 4000, discountEligible: true },
-  { id: 'marquesa-cookies', name: 'Marquesa Cookies & Cream', description: 'Crema suave con trocitos de cookie.', image: 'products/marquesa-cookies-cream.jpeg', price: 4000, discountEligible: true },
-  { id: 'chocotorta', name: 'Chocotorta', description: 'El clásico que nunca falla.', image: 'products/chocotorta.jpeg', price: 4500, discountEligible: true },
-  { id: 'tiramisu', name: 'Tiramisú', description: 'Cremoso, suave y con cacao intenso.', image: 'products/tiramisu.jpeg', price: 4000, discountEligible: true },
-  { id: 'cheesecake-frutos-rojos', name: 'Cheesecake de Frutos Rojos', description: 'Cremoso con una capa frutal irresistible.', image: 'products/cheesecake-frutos-rojos.jpeg', price: 6000, discountEligible: true },
-  { id: 'choco-pepito', name: 'Choco Pepito', description: 'Chocolate y pepitos en cada cucharada.', image: 'products/choco-pepito.jpeg', price: 6000, discountEligible: true },
-  { id: 'choco-kinder', name: 'Choco Kinder', description: 'Chocolate cremoso para los más golosos.', image: 'products/choco-kinder.jpeg', price: 7000, discountEligible: true },
-  { id: 'cheesecake-oreo', name: 'Cheesecake de Oreo', description: 'Base y topping de Oreo, con crema suave.', image: 'products/cheesecake-oreo.jpeg', price: 6000, discountEligible: true }
+  { id: 'marquesa-chocolate', name: 'Marquesa de Chocolate', description: 'Postre 100% venezolano.', image: 'marquesa-chocolate.jpeg', price: 5500, discountEligible: true },
+  { id: 'marquesa-dulce-leche', name: 'Marquesa de Dulce de Leche', description: 'Dulce de leche, galletitas y muchísimo amor.', image: 'marquesa-dulce-leche.jpeg', price: 4000, discountEligible: true },
+  { id: 'marquesa-limon', name: 'Marquesa de Pie de Limón', description: 'Fresca, cítrica y suave.', image: 'marquesa-limon.jpeg', price: 4000, discountEligible: true },
+  { id: 'marquesa-cookies', name: 'Marquesa Cookies & Cream', description: 'Crema suave con trocitos de cookie.', image: 'marquesa-cookies-cream.jpeg', price: 4000, discountEligible: true },
+  { id: 'chocotorta', name: 'Chocotorta', description: 'El clásico que nunca falla.', image: 'chocotorta.jpeg', price: 4500, discountEligible: true },
+  { id: 'tiramisu', name: 'Tiramisú', description: 'Cremoso, suave y con cacao intenso.', image: 'tiramisu.jpeg', price: 4000, discountEligible: true },
+  { id: 'cheesecake-frutos-rojos', name: 'Cheesecake de Frutos Rojos', description: 'Cremoso con una capa frutal irresistible.', image: 'cheesecake-frutos-rojos.jpeg', price: 6000, discountEligible: true },
+  { id: 'choco-pepito', name: 'Choco Pepito', description: 'Chocolate y pepitos en cada cucharada.', image: 'choco-pepito.jpeg', price: 6000, discountEligible: true },
+  { id: 'choco-kinder', name: 'Choco Kinder', description: 'Chocolate cremoso para los más golosos.', image: 'choco-kinder.jpeg', price: 7000, discountEligible: true },
+  { id: 'cheesecake-oreo', name: 'Cheesecake de Oreo', description: 'Base y topping de Oreo, con crema suave.', image: 'cheesecake-oreo.jpeg', price: 6000, discountEligible: true }
 ];
 
 const miniDonitas = [
-  { id: 'mini-donitas-choco', name: 'Mini Donitas con Chocolate', description: 'Elegí media docena o docena. No participa del 5% OFF.', image: 'products/mini-donitas-choco.jpeg', options: [{ label: 'Media docena', price: 2200 }, { label: 'Docena', price: 3500 }], discountEligible: false },
-  { id: 'mini-donitas-dulce-leche', name: 'Mini Donitas con Dulce de Leche', description: 'Elegí media docena o docena. No participa del 5% OFF.', image: 'products/mini-donitas-dulce-leche.jpeg', options: [{ label: 'Media docena', price: 2400 }, { label: 'Docena', price: 3700 }], discountEligible: false },
-  { id: 'mini-donitas-limon', name: 'Mini Donitas con Glaseado de Limón', description: 'Elegí media docena o docena. No participa del 5% OFF.', image: 'products/mini-donitas-dulce-leche.jpeg', options: [{ label: 'Media docena', price: 2100 }, { label: 'Docena', price: 3200 }], discountEligible: false }
+  { id: 'mini-donitas-choco', name: 'Mini Donitas con Chocolate', description: 'Elegí media docena o docena. No participa del 5% OFF.', image: 'mini-donitas-choco.jpeg', options: [{ label: 'Media docena', price: 2200 }, { label: 'Docena', price: 3500 }], discountEligible: false },
+  { id: 'mini-donitas-dulce-leche', name: 'Mini Donitas con Dulce de Leche', description: 'Elegí media docena o docena. No participa del 5% OFF.', image: 'mini-donitas-dulce-leche.jpeg', options: [{ label: 'Media docena', price: 2400 }, { label: 'Docena', price: 3700 }], discountEligible: false },
+  { id: 'mini-donitas-limon', name: 'Mini Donitas con Glaseado de Limón', description: 'Elegí media docena o docena. No participa del 5% OFF.', image: 'mini-donitas-dulce-leche.jpeg', options: [{ label: 'Media docena', price: 2100 }, { label: 'Docena', price: 3200 }], discountEligible: false }
 ];
 
 const tequenoCombos = [
   {
     id: 'tequenos-media-docena', name: 'Media Docena de Tequeños',
     description: 'Tequeños con salsa de ajo. Elegí si querés agregar gaseosa.',
-    image: 'products/tequenos-media-docena.png',
+    image: 'tequenos-media-docena.png',
     options: [
       { label: '6 tequeños con salsa de ajo', price: 8000, includedDrinks: 0 },
       { label: '6 tequeños + 1 lata de 354 ml', price: 10000, includedDrinks: 1 }
@@ -33,7 +33,7 @@ const tequenoCombos = [
   {
     id: 'tequenos-docena', name: 'Docena de Tequeños',
     description: '12 tequeños con salsa de ajo. Elegí el combo que más te guste.',
-    image: 'products/tequenos-docena.png',
+    image: 'tequenos-docena.png',
     options: [
       { label: '12 tequeños con salsa de ajo', price: 12000, includedDrinks: 0 },
       { label: '12 tequeños + 1 lata de 354 ml', price: 14000, includedDrinks: 1 },
@@ -43,7 +43,7 @@ const tequenoCombos = [
   {
     id: 'tequenos-dos-docenas', name: 'Promo de 24 Tequeños',
     description: '24 tequeños con salsa de ajo, en combo con gaseosa.',
-    image: 'products/tequenos-combos.png',
+    image: 'tequenos-combos.png',
     options: [
       { label: '24 tequeños + 1 lata de 354 ml', price: 23000, includedDrinks: 1 },
       { label: '24 tequeños + 2 latas de 354 ml', price: 27000, includedDrinks: 2 }
@@ -59,10 +59,10 @@ const liquors750 = [
   { id: 'miche-frutilla-750', name: 'Miche Andino de Frutilla', description: 'Licor artesanal sabor frutilla.', image: 'licor-miche-andino.png', options: [{ label: '1 botella · 750 ml', price: 14000 }, { label: '2 botellas · 750 ml c/u', price: 26000 }] }
 ];
 const liquors350 = [
-  { id: 'baileys-350', name: 'Baileys Artesanal', description: 'Presentación chica de 350 ml.', image: 'licores/baileys-350.png', options: [{ label: '1 botella · 350 ml', price: 7000 }, { label: '2 botellas · 350 ml c/u', price: 13000 }] },
-  { id: 'ponche-crema-350', name: 'Ponche Crema', description: 'Tradicional venezolano en botella de 350 ml.', image: 'licores/ponche-350.png', options: [{ label: '1 botella · 350 ml', price: 6000 }, { label: '2 botellas · 350 ml c/u', price: 11000 }] },
-  { id: 'miche-durazno-350', name: 'Miche Andino de Durazno', description: 'Licor artesanal sabor durazno, 350 ml.', image: 'licores/miche-350.png', options: [{ label: '1 botella · 350 ml', price: 6000 }, { label: '2 botellas · 350 ml c/u', price: 11000 }] },
-  { id: 'miche-frutilla-350', name: 'Miche Andino de Frutilla', description: 'Licor artesanal sabor frutilla, 350 ml.', image: 'licores/miche-350.png', options: [{ label: '1 botella · 350 ml', price: 7000 }, { label: '2 botellas · 350 ml c/u', price: 13000 }] }
+  { id: 'baileys-350', name: 'Baileys Artesanal', description: 'Presentación chica de 350 ml.', image: 'baileys-350.png', options: [{ label: '1 botella · 350 ml', price: 7000 }, { label: '2 botellas · 350 ml c/u', price: 13000 }] },
+  { id: 'ponche-crema-350', name: 'Ponche Crema', description: 'Tradicional venezolano en botella de 350 ml.', image: 'ponche-350.png', options: [{ label: '1 botella · 350 ml', price: 6000 }, { label: '2 botellas · 350 ml c/u', price: 11000 }] },
+  { id: 'miche-durazno-350', name: 'Miche Andino de Durazno', description: 'Licor artesanal sabor durazno, 350 ml.', image: 'miche-350.png', options: [{ label: '1 botella · 350 ml', price: 6000 }, { label: '2 botellas · 350 ml c/u', price: 11000 }] },
+  { id: 'miche-frutilla-350', name: 'Miche Andino de Frutilla', description: 'Licor artesanal sabor frutilla, 350 ml.', image: 'miche-350.png', options: [{ label: '1 botella · 350 ml', price: 7000 }, { label: '2 botellas · 350 ml c/u', price: 13000 }] }
 ];
 const liquors = [...liquors750, ...liquors350];
 

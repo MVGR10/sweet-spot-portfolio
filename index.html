@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Sweet Spot — postres fríos, minidonitas y licores artesanales." />
-    <title>Sweet Spot | Postres fríos</title>
+    <meta name="description" content="Sweet Spot — postres fríos, tequeños, minidonitas y licores artesanales." />
+    <title>Sweet Spot | Menú artesanal</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23601f3d'/%3E%3Cpath d='M15 40c7-22 27-22 34 0' fill='none' stroke='%23ffd9e7' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='25' r='7' fill='%23ff7fac'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,6 +16,7 @@
       <a class="brand" href="#inicio" aria-label="Sweet Spot, inicio"><img src="sweet-spot-logo.png" alt="Sweet Spot, postres fríos" /></a>
       <nav aria-label="Navegación principal">
         <a href="#menu">Menú</a>
+        <a href="#tequenos">Tequeños</a>
         <a href="#licores">Licores</a>
         <a href="#como-pedir">Cómo pedir</a>
       </nav>
@@ -31,10 +32,11 @@
           <p class="eyebrow">POSTRES FRÍOS</p>
           <h1>Hechos para <em>Compartir</em></h1>
           <p class="hero-aside">(o no)</p>
-          <p class="lead">Marquesas, cheesecakes, chocotortas, minidonitas y licores artesanales.</p>
+          <p class="lead">Marquesas, cheesecakes, tequeños, minidonitas y licores artesanales.</p>
           <div class="hero-actions" aria-label="Elegí una categoría">
             <a class="button button-primary" href="#menu">Postres</a>
             <a class="button button-secondary" href="#licores">Licores</a>
+            <a class="button button-primary" href="#tequenos">Tequeños</a>
           </div>
         </div>
       </section>
@@ -48,6 +50,29 @@
           <p class="discount">Llevando más de 3 postres tenés <strong>5% OFF</strong></p>
         </div>
         <div class="products" id="products"></div>
+      </section>
+
+      <section class="tequeno-section" id="tequenos">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">RECIÉN HECHOS</p>
+            <h2>Tequeños</h2>
+          </div>
+          <p class="discount">Elegí tu promo y, si incluye gaseosa, seleccioná Pepsi o 7Up. Lata adicional: <strong>$2.000 c/u</strong>.</p>
+        </div>
+        <div class="tequeno-menu-layout">
+          <figure class="tequeno-menu-art"><img src="tequenos-menu-nuevo.png" alt="Menú de tequeños: media docena y docena, con o sin gaseosa" loading="lazy" /></figure>
+          <div class="tequeno-promos" id="tequenoPromos" aria-label="Promociones de tequeños"></div>
+        </div>
+        <div class="mini-tequeno-promo" id="mini-tequeno">
+          <div class="mini-tequeno-copy">
+            <p class="eyebrow">COMBO ESPECIAL</p>
+            <h3>24 Mini Tequeños + 2 Salsas de Ajo</h3>
+            <p>Una opción para compartir, con dos salsas de ajo.</p>
+            <div class="mini-tequeno-footer"><strong class="price">$13.500</strong><button class="button button-primary" type="button" data-add-tequeno="mini-tequenos-24-salsas">Agregar al carrito</button></div>
+          </div>
+          <img src="promo-mini-tequenos-24.jpeg" alt="Combo de 24 mini tequeños con 2 salsas de ajo" loading="lazy" />
+        </div>
       </section>
 
       <section class="mini-donitas-section" id="mini-donitas">
@@ -86,7 +111,7 @@
           <h2>Armá tu pedido en tres pasos</h2>
         </div>
         <ol>
-          <li><span>01</span><p>Elegí tus favoritos: postres, minidonitas y licores artesanales.</p></li>
+          <li><span>01</span><p>Elegí tus favoritos: postres, tequeños, minidonitas y licores artesanales.</p></li>
           <li><span>02</span><p>Sumalos al carrito, elegí las opciones disponibles y completá tus datos de entrega.</p></li>
           <li><span>03</span><p>Enviá el pedido por WhatsApp para confirmar disponibilidad y coordinar la entrega.</p></li>
         </ol>
@@ -122,6 +147,6 @@
     </div>
 
     <footer>Sweet Spot · Postres fríos hechos para compartir (o no)</footer>
-    <script src="script.js?v=6"></script>
+    <script src="script.js?v=7"></script>
   </body>
 </html>

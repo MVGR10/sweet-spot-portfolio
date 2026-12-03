@@ -2,16 +2,16 @@ const currency = new Intl.NumberFormat('es-AR', { style: 'currency', currency: '
 const DISCOUNT_MINIMUM_DESSERTS = 4;
 
 const products = [
-  { id: 'marquesa-chocolate', name: 'Marquesa de Chocolate', description: 'Postre 100% venezolano.', image: 'marquesa-chocolate.jpeg', price: 5500, discountEligible: true },
-  { id: 'marquesa-dulce-leche', name: 'Marquesa de Dulce de Leche', description: 'Dulce de leche, galletitas y muchísimo amor.', image: 'marquesa-dulce-leche.jpeg', price: 4000, discountEligible: true },
-  { id: 'marquesa-limon', name: 'Marquesa de Pie de Limón', description: 'Fresca, cítrica y suave.', image: 'marquesa-limon.jpeg', price: 4000, discountEligible: true },
-  { id: 'marquesa-cookies', name: 'Marquesa Cookies & Cream', description: 'Crema suave con trocitos de cookie.', image: 'marquesa-cookies-cream.jpeg', price: 4000, discountEligible: true },
-  { id: 'chocotorta', name: 'Chocotorta', description: 'El clásico que nunca falla.', image: 'chocotorta.jpeg', price: 4500, discountEligible: true },
-  { id: 'tiramisu', name: 'Tiramisú', description: 'Cremoso, suave y con cacao intenso.', image: 'tiramisu.jpeg', price: 4000, discountEligible: true },
-  { id: 'cheesecake-frutos-rojos', name: 'Cheesecake de Frutos Rojos', description: 'Cremoso con una capa frutal irresistible.', image: 'cheesecake-frutos-rojos.jpeg', price: 6000, discountEligible: true },
+  { id: 'marquesa-chocolate', name: 'Marquesa de Chocolate', description: 'Postre 100% venezolano.', image: 'marquesa-chocolate.jpeg', price: 6000, discountEligible: true },
+  { id: 'marquesa-dulce-leche', name: 'Marquesa de Dulce de Leche', description: 'Dulce de leche, galletitas y muchísimo amor.', image: 'marquesa-dulce-leche.jpeg', price: 5500, discountEligible: true },
+  { id: 'marquesa-limon', name: 'Marquesa de Pie de Limón', description: 'Fresca, cítrica y suave.', image: 'marquesa-limon.jpeg', price: 4500, discountEligible: true },
+  { id: 'marquesa-cookies', name: 'Marquesa Cookies & Cream', description: 'Crema suave con trocitos de cookie.', image: 'marquesa-cookies-cream.jpeg', price: 5500, discountEligible: true },
+  { id: 'chocotorta', name: 'Chocotorta', description: 'El clásico que nunca falla.', image: 'chocotorta.jpeg', price: 5000, discountEligible: true },
+  { id: 'tiramisu', name: 'Tiramisú', description: 'Cremoso, suave y con cacao intenso.', image: 'tiramisu.jpeg', price: 4500, discountEligible: true },
+  { id: 'cheesecake-frutos-rojos', name: 'Cheesecake de Frutos Rojos', description: 'Cremoso con una capa frutal irresistible.', image: 'cheesecake-frutos-rojos.jpeg', price: 7000, discountEligible: true },
   { id: 'choco-pepito', name: 'Choco Pepito', description: 'Chocolate y pepitos en cada cucharada.', image: 'choco-pepito.jpeg', price: 6000, discountEligible: true },
   { id: 'choco-kinder', name: 'Choco Kinder', description: 'Chocolate cremoso para los más golosos.', image: 'choco-kinder.jpeg', price: 7000, discountEligible: true },
-  { id: 'cheesecake-oreo', name: 'Cheesecake de Oreo', description: 'Base y topping de Oreo, con crema suave.', image: 'cheesecake-oreo.jpeg', price: 6000, discountEligible: true }
+  { id: 'cheesecake-oreo', name: 'Cheesecake de Oreo', description: 'Base y topping de Oreo, con crema suave.', image: 'cheesecake-oreo.jpeg', price: 7000, discountEligible: true }
 ];
 
 const miniDonitas = [
@@ -19,38 +19,6 @@ const miniDonitas = [
   { id: 'mini-donitas-dulce-leche', name: 'Mini Donitas con Dulce de Leche', description: 'Elegí media docena o docena. No participa del 5% OFF.', image: 'mini-donitas-dulce-leche.jpeg', options: [{ label: 'Media docena', price: 2400 }, { label: 'Docena', price: 3700 }], discountEligible: false },
   { id: 'mini-donitas-limon', name: 'Mini Donitas con Glaseado de Limón', description: 'Elegí media docena o docena. No participa del 5% OFF.', image: 'mini-donitas-dulce-leche.jpeg', options: [{ label: 'Media docena', price: 2100 }, { label: 'Docena', price: 3200 }], discountEligible: false }
 ];
-
-const tequenoCombos = [
-  {
-    id: 'tequenos-media-docena', name: 'Media Docena de Tequeños',
-    description: 'Tequeños con salsa de ajo. Elegí si querés agregar gaseosa.',
-    image: 'tequenos-media-docena.png',
-    options: [
-      { label: '6 tequeños con salsa de ajo', price: 8000, includedDrinks: 0 },
-      { label: '6 tequeños + 1 lata de 354 ml', price: 10000, includedDrinks: 1 }
-    ]
-  },
-  {
-    id: 'tequenos-docena', name: 'Docena de Tequeños',
-    description: '12 tequeños con salsa de ajo. Elegí el combo que más te guste.',
-    image: 'tequenos-docena.png',
-    options: [
-      { label: '12 tequeños con salsa de ajo', price: 12000, includedDrinks: 0 },
-      { label: '12 tequeños + 1 lata de 354 ml', price: 14000, includedDrinks: 1 },
-      { label: '12 tequeños + 2 latas de 354 ml', price: 16000, includedDrinks: 2 }
-    ]
-  },
-  {
-    id: 'tequenos-dos-docenas', name: 'Promo de 24 Tequeños',
-    description: '24 tequeños con salsa de ajo, en combo con gaseosa.',
-    image: 'tequenos-combos.png',
-    options: [
-      { label: '24 tequeños + 1 lata de 354 ml', price: 23000, includedDrinks: 1 },
-      { label: '24 tequeños + 2 latas de 354 ml', price: 27000, includedDrinks: 2 }
-    ]
-  }
-];
-const EXTRA_DRINK_PRICE = 2000;
 
 const liquors750 = [
   { id: 'baileys-750', name: 'Baileys Artesanal', description: 'Botella grande de 750 ml.', image: 'licor-baileys.png', options: [{ label: '1 botella · 750 ml', price: 14000 }, { label: '2 botellas · 750 ml c/u', price: 26000 }] },
@@ -69,7 +37,6 @@ const liquors = [...liquors750, ...liquors350];
 const state = { cart: [] };
 const productsEl = document.querySelector('#products');
 const miniDonitasEl = document.querySelector('#miniDonitasProducts');
-const tequenoProductsEl = document.querySelector('#tequenoProducts');
 const liquors750El = document.querySelector('#liquorProducts750');
 const liquors350El = document.querySelector('#liquorProducts350');
 const cartEl = document.querySelector('#cart');
@@ -90,35 +57,6 @@ function productCard(product, isLiquor = false) {
 }
 function renderProducts() { productsEl.innerHTML = products.map(product => productCard(product)).join(''); }
 function renderMiniDonitas() { miniDonitasEl.innerHTML = miniDonitas.map(product => productCard(product)).join(''); }
-function tequenoCard(product) {
-  return `<article class="product tequeno-product" data-tequeno-card="${product.id}">
-    <div class="product-art"><img src="${product.image}" alt="${product.name}: combos y precios" loading="lazy" /></div>
-    <h3>${product.name}</h3><p>${product.description}</p>
-    <label class="variant-label">Combo<select data-tequeno-option="${product.id}">${product.options.map((option, index) => `<option value="${index}">${option.label} · ${formatPrice(option.price)}</option>`).join('')}</select></label>
-    <label class="variant-label extra-drinks">Latas extra (+${formatPrice(EXTRA_DRINK_PRICE)} c/u)<input type="number" min="0" max="8" value="0" inputmode="numeric" data-extra-drinks="${product.id}" /></label>
-    <div class="drink-options" data-tequeno-drinks="${product.id}"></div>
-    <div class="product-footer tequeno-footer"><span class="price" data-tequeno-total="${product.id}" aria-live="polite"></span><button class="add" data-add-tequeno="${product.id}" aria-label="Agregar ${product.name} al carrito">+</button></div>
-  </article>`;
-}
-function renderTequenoCombos() {
-  tequenoProductsEl.innerHTML = tequenoCombos.map(tequenoCard).join('');
-  tequenoCombos.forEach(product => updateTequenoCardPrice(tequenoProductsEl.querySelector(`[data-tequeno-card="${product.id}"]`), product));
-}
-function updateTequenoCardPrice(card, product) {
-  if (!card) return;
-  const selected = product.options[Number(card.querySelector(`[data-tequeno-option="${product.id}"]`).value)] || product.options[0];
-  const extraInput = card.querySelector(`[data-extra-drinks="${product.id}"]`);
-  const extras = Math.min(8, Math.max(0, Number(extraInput.value) || 0));
-  extraInput.value = String(extras);
-  const drinkContainer = card.querySelector(`[data-tequeno-drinks="${product.id}"]`);
-  const previousFlavors = Array.from(drinkContainer.querySelectorAll('[data-drink-flavor]'), select => select.value);
-  const drinkCount = selected.includedDrinks + extras;
-  drinkContainer.innerHTML = Array.from({ length: drinkCount }, (_, index) => {
-    const flavor = previousFlavors[index] || 'Pepsi';
-    return `<label class="variant-label">Gaseosa ${index + 1}<select data-drink-flavor="${product.id}" data-drink-index="${index}"><option value="Pepsi" ${flavor === 'Pepsi' ? 'selected' : ''}>Pepsi</option><option value="7Up" ${flavor === '7Up' ? 'selected' : ''}>7Up</option></select></label>`;
-  }).join('');
-  card.querySelector(`[data-tequeno-total="${product.id}"]`).textContent = formatPrice(selected.price + extras * EXTRA_DRINK_PRICE);
-}
 function renderLiquors() {
   liquors750El.innerHTML = liquors750.map(product => productCard(product, true)).join('');
   liquors350El.innerHTML = liquors350.map(product => productCard(product, true)).join('');
@@ -164,24 +102,6 @@ function addProduct(id, isLiquor, button) {
   else state.cart.push({ key, name, price: selected.price, qty: 1, discountEligible: Boolean(product.discountEligible) });
   renderCart(); openCart();
 }
-function addTequenoCombo(id, button) {
-  const product = tequenoCombos.find(item => item.id === id);
-  const card = button.closest('[data-tequeno-card]');
-  const option = product.options[Number(card.querySelector(`[data-tequeno-option="${id}"]`).value)];
-  const extraCans = Math.min(8, Math.max(0, Number(card.querySelector(`[data-extra-drinks="${id}"]`).value) || 0));
-  const drinkFlavors = Array.from(card.querySelectorAll(`[data-drink-flavor="${id}"]`), select => select.value);
-  const flavorCounts = drinkFlavors.reduce((counts, flavor) => ({ ...counts, [flavor]: (counts[flavor] || 0) + 1 }), {});
-  const flavorText = Object.entries(flavorCounts).map(([flavor, count]) => `${count} ${flavor}`).join(' + ');
-  const drinkText = flavorText ? ` · Gaseosas: ${flavorText}` : '';
-  const extrasText = extraCans ? ` · ${extraCans} lata${extraCans === 1 ? '' : 's'} extra${extraCans === 1 ? '' : 's'}` : '';
-  const name = `${option.label}${drinkText}${extrasText}`;
-  const price = option.price + extraCans * EXTRA_DRINK_PRICE;
-  const key = `${id}-${card.querySelector(`[data-tequeno-option="${id}"]`).value}-${drinkFlavors.join('-') || 'sin-gaseosa'}-${extraCans}`;
-  const item = state.cart.find(cartItem => cartItem.key === key);
-  if (item) item.qty += 1;
-  else state.cart.push({ key, name, price, qty: 1, discountEligible: false });
-  renderCart(); openCart();
-}
 function openCart() { cartEl.classList.add('open'); overlay.classList.add('show'); cartEl.setAttribute('aria-hidden', 'false'); }
 function closeCart() { cartEl.classList.remove('open'); overlay.classList.remove('show'); cartEl.setAttribute('aria-hidden', 'true'); }
 
@@ -194,21 +114,6 @@ function bindCatalog(catalog) {
 bindCatalog(productsEl);
 bindCatalog(liquors750El);
 bindCatalog(liquors350El);
-tequenoProductsEl.addEventListener('click', event => {
-  const button = event.target.closest('[data-add-tequeno]');
-  if (button) addTequenoCombo(button.dataset.addTequeno, button);
-});
-tequenoProductsEl.addEventListener('change', event => {
-  const id = event.target.dataset.tequenoOption || event.target.dataset.extraDrinks;
-  if (!id) return;
-  const product = tequenoCombos.find(item => item.id === id);
-  updateTequenoCardPrice(event.target.closest('[data-tequeno-card]'), product);
-});
-tequenoProductsEl.addEventListener('input', event => {
-  const id = event.target.dataset.extraDrinks;
-  if (!id) return;
-  updateTequenoCardPrice(event.target.closest('[data-tequeno-card]'), tequenoCombos.find(item => item.id === id));
-});
 document.querySelector('#cartToggle').addEventListener('click', openCart);
 document.querySelector('#closeCart').addEventListener('click', closeCart);
 overlay.addEventListener('click', closeCart);
@@ -238,5 +143,4 @@ document.querySelector('#checkoutForm').addEventListener('submit', event => {
 
 renderProducts();
 renderMiniDonitas();
-renderTequenoCombos();
 renderCart();

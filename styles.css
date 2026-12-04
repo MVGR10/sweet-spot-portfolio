@@ -33,6 +33,14 @@ footer { padding:28px; text-align:center; color:var(--muted); font-size:.86rem; 
 .tequeno-promo-action { display:flex; align-items:center; gap:14px; }
 .tequeno-promo-action .variant-label { min-width:112px; }
 .tequeno-promo-action .variant-label select { width:100%; max-width:none; min-height:38px; }
+.tequeno-marquesa-promo { display:grid; grid-template-columns:minmax(160px,235px) minmax(0,1fr); align-items:center; gap:24px; padding:20px; border:1px solid var(--line); border-radius:20px; background:linear-gradient(120deg,#fff 0%,#fff4ed 100%); box-shadow:0 10px 28px rgba(91,30,55,.06); }
+.tequeno-marquesa-promo > img { display:block; width:100%; max-height:330px; object-fit:contain; border-radius:14px; }
+.tequeno-marquesa-content h3 { margin:0; font:700 clamp(1.35rem,2.5vw,1.8rem)/1.2 "Playfair Display",serif; color:var(--wine-deep); }
+.tequeno-marquesa-content > p:not(.eyebrow) { margin:9px 0 16px; color:var(--muted); line-height:1.45; }
+.tequeno-marquesa-controls { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) auto auto; align-items:end; gap:12px; }
+.tequeno-marquesa-controls .variant-label select { width:100%; max-width:none; min-height:40px; }
+.tequeno-marquesa-controls .price { align-self:center; white-space:nowrap; }
+.tequeno-marquesa-controls .button { white-space:nowrap; padding:11px 14px; }
 .extra-flavors { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:12px; }
 .extra-flavors .variant-label { min-width:132px; }
 .extra-flavors select { width:100%; max-width:none; min-height:38px; }
@@ -49,3 +57,5 @@ footer { padding:28px; text-align:center; color:var(--muted); font-size:.86rem; 
 .line-price { display:block; margin-top:4px; color:var(--muted); font-size:.8rem; }
 @media (max-width:760px) { .header { height:68px; padding:0 18px; }.brand img { width:55px; height:55px; }.header nav { display:none; }.hero { min-height:600px; }.hero::after { background:linear-gradient(0deg,rgba(255,248,239,.3),rgba(178,66,92,.1)); }.hero-copy { align-self:center; margin:0; padding:40px 24px 54px; }.hero-note { display:none; }.products,.liquor-products { grid-template-columns:repeat(2,1fr); }.product { padding:13px; }.product-art { height:135px; }.liquor-product .product-art { height:180px; }.product h3 { font-size:1.1rem; }.product p { min-height:55px; font-size:.8rem; }.section-heading,.how { display:block; }.discount { margin-top:18px; }.how ol { margin-top:32px; grid-template-columns:1fr; gap:8px; }.menu-section,.how,.liquor-section,.tequeno-section { padding:62px 22px; }.product-footer { align-items:end; }.variant-label select { max-width:120px; }.tequeno-menu-layout { grid-template-columns:1fr; }.tequeno-menu-art { max-width:420px; max-height:450px; margin-inline:auto; }.tequeno-menu-art img { max-height:450px; height:450px; }.mini-tequeno-promo { grid-template-columns:1fr; gap:16px; padding:18px; }.mini-tequeno-promo img { width:100%; max-width:300px; height:250px; grid-row:1; margin-inline:auto; }.tequeno-promo { grid-template-columns:1fr; gap:10px; padding:16px; }.tequeno-promo-action { justify-content:space-between; }.mini-tequeno-footer { flex-wrap:wrap; } }
 @media (max-width:520px) { .hero-actions { gap:8px; }.hero-actions .button { padding:12px 8px; font-size:.86rem; }.hero h1 { font-size:clamp(2.5rem,11vw,3.5rem); }.hero .lead { font-size:1rem; } }
+@media (max-width:760px) { .tequeno-marquesa-promo { grid-template-columns:1fr; gap:14px; }.tequeno-marquesa-promo > img { width:min(100%,280px); max-height:300px; margin-inline:auto; }.tequeno-marquesa-controls { grid-template-columns:repeat(2,minmax(0,1fr)); }.tequeno-marquesa-controls .button { grid-column:2; } }
+@media (max-width:520px) { .tequeno-marquesa-controls { grid-template-columns:1fr; }.tequeno-marquesa-controls .button { grid-column:auto; } }

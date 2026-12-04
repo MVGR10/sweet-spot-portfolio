@@ -25,6 +25,21 @@ const tequenoPromos = [
   { id: 'tequenos-media-con-gaseosa', label: 'Media docena · 6 tequeños + salsa de ajo + 1 lata', price: 9000, soda: true },
   { id: 'tequenos-docena-sin-gaseosa', label: 'Docena · 12 tequeños + salsa de ajo', price: 12500, soda: false },
   { id: 'tequenos-docena-con-gaseosa', label: 'Docena · 12 tequeños + salsa de ajo + 1 lata', price: 14000, soda: true },
+  {
+    id: 'tequenos-marquesa',
+    type: 'marquesa',
+    label: 'Tequeños + gaseosa + marquesa',
+    prices: {
+      media: { 'dulce-leche': 13500, cookies: 13500, limon: 12000, chocolate: 13500 },
+      docena: { 'dulce-leche': 16500, cookies: 16500, limon: 15500, chocolate: 17000 }
+    },
+    flavors: [
+      { value: 'dulce-leche', label: 'Dulce de Leche', name: 'Marquesa de Dulce de Leche' },
+      { value: 'cookies', label: 'Cookies & Cream', name: 'Marquesa Cookies & Cream' },
+      { value: 'limon', label: 'Pie de Limón', name: 'Marquesa de Pie de Limón' },
+      { value: 'chocolate', label: 'Chocolate', name: 'Marquesa de Chocolate' }
+    ]
+  },
   { id: 'mini-tequenos-24-salsas', label: '24 mini tequeños + 2 salsas de ajo', price: 13500, soda: false }
 ];
 
@@ -67,7 +82,22 @@ function productCard(product, isLiquor = false) {
 function renderProducts() { productsEl.innerHTML = products.map(product => productCard(product)).join(''); }
 function renderMiniDonitas() { miniDonitasEl.innerHTML = miniDonitas.map(product => productCard(product)).join(''); }
 function renderTequenoPromos() {
-  tequenoPromosEl.innerHTML = tequenoPromos.filter(product => !product.id.startsWith('mini-')).map(product => `
+  tequenoPromosEl.innerHTML = tequenoPromos.filter(product => !product.id.startsWith('mini-')).map(product => product.type === 'marquesa' ? `
+    <article class="tequeno-marquesa-promo" data-tequeno-promo="${product.id}">
+      <img src="promo-tequenos-marquesa.png" alt="Promo de tequeños con gaseosa y marquesa" loading="lazy" />
+      <div class="tequeno-marquesa-content">
+        <p class="eyebrow">PROMO CON MARQUESA</p>
+        <h3>Tequeños + gaseosa + marquesa</h3>
+        <p>Elegí media docena o docena, el sabor de la gaseosa y tu marquesa favorita.</p>
+        <div class="tequeno-marquesa-controls">
+          <label class="variant-label">Cantidad de tequeños<select data-tequeno-size="${product.id}"><option value="media">Media docena</option><option value="docena">Docena</option></select></label>
+          <label class="variant-label">Gaseosa<select data-tequeno-flavor="${product.id}"><option>Pepsi</option><option>7Up</option></select></label>
+          <label class="variant-label">Marquesa<select data-tequeno-marquesa="${product.id}">${product.flavors.map(flavor => `<option value="${flavor.value}">${flavor.label}</option>`).join('')}</select></label>
+          <strong class="price" data-tequeno-price="${product.id}">${formatPrice(product.prices.media['dulce-leche'])}</strong>
+          <button class="button button-primary" type="button" data-add-tequeno="${product.id}">Agregar promo</button>
+        </div>
+      </div>
+    </article>` : `
     <article class="tequeno-promo" data-tequeno-promo="${product.id}">
       <div><p class="eyebrow">${product.label.startsWith('Media') ? 'MEDIA DOCENA' : 'DOCENA'}</p><h3>${product.label}</h3></div>
       <div class="tequeno-promo-action">
@@ -83,6 +113,12 @@ function renderTequenoPromos() {
 function updateTequenoPromoRow(row) {
   const id = row.dataset.tequenoPromo;
   const product = tequenoPromos.find(item => item.id === id);
+  if (product.type === 'marquesa') {
+    const size = row.querySelector(`[data-tequeno-size="${id}"]`).value;
+    const flavor = row.querySelector(`[data-tequeno-marquesa="${id}"]`).value;
+    row.querySelector(`[data-tequeno-price="${id}"]`).textContent = formatPrice(product.prices[size][flavor]);
+    return;
+  }
   const extras = Number(row.querySelector(`[data-tequeno-extras="${id}"]`).value || 0);
   row.querySelector(`[data-tequeno-price="${id}"]`).textContent = formatPrice(product.price + extras * 2000);
   row.querySelector(`[data-extra-flavors="${id}"]`).innerHTML = Array.from({ length: extras }, (_, index) => `<label class="variant-label">Gaseosa extra ${index + 1}<select data-extra-flavor="${id}"><option>Pepsi</option><option>7Up</option></select></label>`).join('');
@@ -136,6 +172,20 @@ function addTequenoPromo(id, button) {
   const product = tequenoPromos.find(item => item.id === id);
   if (!product) return;
   const row = button.closest('[data-tequeno-promo]');
+  if (product.type === 'marquesa') {
+    const size = row.querySelector(`[data-tequeno-size="${id}"]`).value;
+    const soda = row.querySelector(`[data-tequeno-flavor="${id}"]`).value;
+    const flavor = product.flavors.find(item => item.value === row.querySelector(`[data-tequeno-marquesa="${id}"]`).value);
+    const sizeLabel = size === 'media' ? 'Media docena · 6 tequeños' : 'Docena · 12 tequeños';
+    const name = `${sizeLabel} + gaseosa ${soda} + ${flavor.name}`;
+    const price = product.prices[size][flavor.value];
+    const key = `${id}-${size}-${soda.toLowerCase()}-${flavor.value}`;
+    const existing = state.cart.find(item => item.key === key);
+    if (existing) existing.qty += 1;
+    else state.cart.push({ key, name, price, qty: 1, discountEligible: false });
+    renderCart(); openCart();
+    return;
+  }
   const includedFlavor = row?.querySelector(`[data-tequeno-flavor="${id}"]`)?.value;
   const extraFlavors = row ? Array.from(row.querySelectorAll(`[data-extra-flavor="${id}"]`), select => select.value) : [];
   const drinks = [...(includedFlavor ? [includedFlavor] : []), ...extraFlavors];
@@ -166,7 +216,7 @@ document.querySelector('#tequenos').addEventListener('click', event => {
   if (button) addTequenoPromo(button.dataset.addTequeno, button);
 });
 tequenoPromosEl.addEventListener('change', event => {
-  if (event.target.matches('[data-tequeno-extras]')) updateTequenoPromoRow(event.target.closest('[data-tequeno-promo]'));
+  if (event.target.matches('[data-tequeno-extras], [data-tequeno-size], [data-tequeno-marquesa]')) updateTequenoPromoRow(event.target.closest('[data-tequeno-promo]'));
 });
 document.querySelector('#cartToggle').addEventListener('click', openCart);
 document.querySelector('#closeCart').addEventListener('click', closeCart);

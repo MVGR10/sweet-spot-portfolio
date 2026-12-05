@@ -41,6 +41,7 @@ footer { padding:28px; text-align:center; color:var(--muted); font-size:.86rem; 
 .tequeno-marquesa-controls .variant-label select { width:100%; max-width:none; min-height:40px; }
 .tequeno-marquesa-controls .price { align-self:center; white-space:nowrap; }
 .tequeno-marquesa-controls .button { white-space:nowrap; padding:11px 14px; }
+.tequeno-mini-marquesa-controls { grid-template-columns:minmax(0,1fr) auto auto; }
 .extra-flavors { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:12px; }
 .extra-flavors .variant-label { min-width:132px; }
 .extra-flavors select { width:100%; max-width:none; min-height:38px; }

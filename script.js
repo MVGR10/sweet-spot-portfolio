@@ -40,7 +40,18 @@ const tequenoPromos = [
       { value: 'chocolate', label: 'Chocolate', name: 'Marquesa de Chocolate' }
     ]
   },
-  { id: 'mini-tequenos-24-salsas', label: '24 mini tequeños + 2 salsas de ajo', price: 13500, soda: false }
+  { id: 'mini-tequenos-24-salsas', label: '24 mini tequeños + 2 salsas de ajo', price: 13500, soda: false },
+  {
+    id: 'mini-tequenos-marquesa',
+    type: 'marquesa-mini',
+    label: '24 mini tequeños + 2 salsas de ajo + marquesa',
+    flavors: [
+      { value: 'dulce-leche', label: 'Dulce de Leche', name: 'Marquesa de Dulce de Leche', price: 18000 },
+      { value: 'cookies', label: 'Cookies & Cream', name: 'Marquesa Cookies & Cream', price: 18000 },
+      { value: 'limon', label: 'Pie de Limón', name: 'Marquesa de Pie de Limón', price: 17000 },
+      { value: 'chocolate', label: 'Chocolate', name: 'Marquesa de Chocolate', price: 18500 }
+    ]
+  }
 ];
 
 const liquors750 = [
@@ -82,7 +93,7 @@ function productCard(product, isLiquor = false) {
 function renderProducts() { productsEl.innerHTML = products.map(product => productCard(product)).join(''); }
 function renderMiniDonitas() { miniDonitasEl.innerHTML = miniDonitas.map(product => productCard(product)).join(''); }
 function renderTequenoPromos() {
-  tequenoPromosEl.innerHTML = tequenoPromos.filter(product => !product.id.startsWith('mini-')).map(product => product.type === 'marquesa' ? `
+  tequenoPromosEl.innerHTML = tequenoPromos.filter(product => !product.id.startsWith('mini-') || product.type === 'marquesa-mini').map(product => product.type === 'marquesa' ? `
     <article class="tequeno-marquesa-promo" data-tequeno-promo="${product.id}">
       <img src="promo-tequenos-marquesa.png" alt="Promo de tequeños con gaseosa y marquesa" loading="lazy" />
       <div class="tequeno-marquesa-content">
@@ -94,6 +105,19 @@ function renderTequenoPromos() {
           <label class="variant-label">Gaseosa<select data-tequeno-flavor="${product.id}"><option>Pepsi</option><option>7Up</option></select></label>
           <label class="variant-label">Marquesa<select data-tequeno-marquesa="${product.id}">${product.flavors.map(flavor => `<option value="${flavor.value}">${flavor.label}</option>`).join('')}</select></label>
           <strong class="price" data-tequeno-price="${product.id}">${formatPrice(product.prices.media['dulce-leche'])}</strong>
+          <button class="button button-primary" type="button" data-add-tequeno="${product.id}">Agregar promo</button>
+        </div>
+      </div>
+    </article>` : product.type === 'marquesa-mini' ? `
+    <article class="tequeno-marquesa-promo tequeno-mini-marquesa-promo" data-tequeno-promo="${product.id}">
+      <img src="promo-mini-tequenos-marquesa.png" alt="Promo de 24 mini tequeños con dos salsas y marquesa" loading="lazy" />
+      <div class="tequeno-marquesa-content">
+        <p class="eyebrow">COMBO ESPECIAL</p>
+        <h3>24 mini tequeños + 2 salsas + marquesa</h3>
+        <p>Sin gaseosa. Elegí el sabor de la marquesa.</p>
+        <div class="tequeno-marquesa-controls tequeno-mini-marquesa-controls">
+          <label class="variant-label">Marquesa<select data-tequeno-marquesa="${product.id}">${product.flavors.map(flavor => `<option value="${flavor.value}">${flavor.label}</option>`).join('')}</select></label>
+          <strong class="price" data-tequeno-price="${product.id}">${formatPrice(product.flavors[0].price)}</strong>
           <button class="button button-primary" type="button" data-add-tequeno="${product.id}">Agregar promo</button>
         </div>
       </div>
@@ -113,10 +137,12 @@ function renderTequenoPromos() {
 function updateTequenoPromoRow(row) {
   const id = row.dataset.tequenoPromo;
   const product = tequenoPromos.find(item => item.id === id);
-  if (product.type === 'marquesa') {
-    const size = row.querySelector(`[data-tequeno-size="${id}"]`).value;
+  if (product.type === 'marquesa' || product.type === 'marquesa-mini') {
+    const size = product.type === 'marquesa' ? row.querySelector(`[data-tequeno-size="${id}"]`).value : null;
     const flavor = row.querySelector(`[data-tequeno-marquesa="${id}"]`).value;
-    row.querySelector(`[data-tequeno-price="${id}"]`).textContent = formatPrice(product.prices[size][flavor]);
+    const selectedFlavor = product.flavors.find(item => item.value === flavor);
+    const price = product.type === 'marquesa' ? product.prices[size][flavor] : selectedFlavor.price;
+    row.querySelector(`[data-tequeno-price="${id}"]`).textContent = formatPrice(price);
     return;
   }
   const extras = Number(row.querySelector(`[data-tequeno-extras="${id}"]`).value || 0);
@@ -172,14 +198,15 @@ function addTequenoPromo(id, button) {
   const product = tequenoPromos.find(item => item.id === id);
   if (!product) return;
   const row = button.closest('[data-tequeno-promo]');
-  if (product.type === 'marquesa') {
-    const size = row.querySelector(`[data-tequeno-size="${id}"]`).value;
-    const soda = row.querySelector(`[data-tequeno-flavor="${id}"]`).value;
+  if (product.type === 'marquesa' || product.type === 'marquesa-mini') {
+    const size = product.type === 'marquesa' ? row.querySelector(`[data-tequeno-size="${id}"]`).value : null;
+    const soda = product.type === 'marquesa' ? row.querySelector(`[data-tequeno-flavor="${id}"]`).value : null;
     const flavor = product.flavors.find(item => item.value === row.querySelector(`[data-tequeno-marquesa="${id}"]`).value);
-    const sizeLabel = size === 'media' ? 'Media docena · 6 tequeños' : 'Docena · 12 tequeños';
-    const name = `${sizeLabel} + gaseosa ${soda} + ${flavor.name}`;
-    const price = product.prices[size][flavor.value];
-    const key = `${id}-${size}-${soda.toLowerCase()}-${flavor.value}`;
+    const name = product.type === 'marquesa-mini'
+      ? `${product.label} · ${flavor.name}`
+      : `${size === 'media' ? 'Media docena · 6 tequeños' : 'Docena · 12 tequeños'} + gaseosa ${soda} + ${flavor.name}`;
+    const price = product.type === 'marquesa-mini' ? flavor.price : product.prices[size][flavor.value];
+    const key = product.type === 'marquesa-mini' ? `${id}-${flavor.value}` : `${id}-${size}-${soda.toLowerCase()}-${flavor.value}`;
     const existing = state.cart.find(item => item.key === key);
     if (existing) existing.qty += 1;
     else state.cart.push({ key, name, price, qty: 1, discountEligible: false });

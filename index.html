@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=3" />
+    <link rel="stylesheet" href="styles.css?v=4" />
   </head>
   <body>
     <header class="header">
@@ -149,6 +149,7 @@
           <li><span>02</span><p>Sumalos al carrito, elegí las opciones disponibles y completá tus datos de entrega.</p></li>
           <li><span>03</span><p>Enviá el pedido por WhatsApp para confirmar disponibilidad y coordinar la entrega.</p></li>
         </ol>
+        <div class="delivery-hours"><strong>Horarios de delivery</strong><span>Lunes a viernes: 18:30–23:30</span><span>Sábados y domingos: 10:00–23:30</span></div>
       </section>
     </main>
 
@@ -161,8 +162,11 @@
       <div class="cart-summary" id="cartSummary"></div>
       <form class="checkout" id="checkoutForm">
         <label>Tu nombre<input required name="name" placeholder="¿Cómo te llamás?" /></label>
+        <label>Fecha de entrega<input required type="date" name="deliveryDate" /></label>
+        <label>Horario preferido (opcional)<input type="time" name="deliveryTime" /><small id="deliveryTimeHint">Lunes a viernes: 18:30–23:30 · Sábados y domingos: 10:00–23:30</small></label>
         <label>Dirección de entrega<input required name="address" placeholder="Calle, número y localidad" /></label>
-        <label>Notas para el pedido <textarea name="notes" rows="2" placeholder="Ej.: sin nueces, timbre 2B..."></textarea></label>
+        <label>Indicaciones del pedido <textarea name="notes" rows="2" placeholder="Ej.: timbre 2B, referencia para llegar, preferencias..."></textarea></label>
+        <p class="checkout-hint">La fecha y el horario quedan sujetos a confirmación por WhatsApp.</p>
         <button class="button button-primary" type="submit">Enviar pedido por WhatsApp <span aria-hidden="true">↗</span></button>
       </form>
     </aside>
@@ -181,6 +185,6 @@
     </div>
 
     <footer>Sweet Spot · Postres fríos hechos para compartir (o no)</footer>
-    <script src="script.js?v=13"></script>
+    <script src="script.js?v=14"></script>
   </body>
 </html>

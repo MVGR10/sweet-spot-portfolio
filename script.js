@@ -324,13 +324,35 @@ document.querySelector('#openAgeGate').addEventListener('click', () => { ageGate
 document.querySelector('#confirmAge').addEventListener('click', () => { ageGate.classList.remove('open'); ageGate.setAttribute('aria-hidden', 'true'); document.querySelector('#liquor750Group').hidden = false; document.querySelector('#liquor350Group').hidden = false; renderLiquors(); document.querySelector('#licores').scrollIntoView({ behavior: 'smooth' }); });
 document.querySelector('#declineAge').addEventListener('click', () => { ageGate.classList.remove('open'); ageGate.setAttribute('aria-hidden', 'true'); });
 
+const deliveryDateInput = document.querySelector('#checkoutForm [name="deliveryDate"]');
+const deliveryTimeInput = document.querySelector('#checkoutForm [name="deliveryTime"]');
+const today = new Date();
+deliveryDateInput.min = [today.getFullYear(), String(today.getMonth() + 1).padStart(2, '0'), String(today.getDate()).padStart(2, '0')].join('-');
+function updateDeliveryTimeRange() {
+  if (!deliveryDateInput.value) {
+    deliveryTimeInput.removeAttribute('min');
+    deliveryTimeInput.max = '23:30';
+    return;
+  }
+  const [year, month, day] = deliveryDateInput.value.split('-').map(Number);
+  const weekday = new Date(year, month - 1, day).getDay();
+  deliveryTimeInput.min = weekday === 0 || weekday === 6 ? '10:00' : '18:30';
+  deliveryTimeInput.max = '23:30';
+  if (deliveryTimeInput.value && (deliveryTimeInput.value < deliveryTimeInput.min || deliveryTimeInput.value > deliveryTimeInput.max)) deliveryTimeInput.value = '';
+}
+deliveryDateInput.addEventListener('change', updateDeliveryTimeRange);
+updateDeliveryTimeRange();
+
 document.querySelector('#checkoutForm').addEventListener('submit', event => {
   event.preventDefault();
   const form = new FormData(event.currentTarget);
   const lines = state.cart.map(item => `• ${item.qty} × ${item.name} — ${formatPrice(item.price * item.qty)}`).join('\n');
   const reduction = discount();
   const summary = `Subtotal: ${formatPrice(subtotal())}${reduction ? `\nDescuento 5%: -${formatPrice(reduction)}` : ''}\nTotal: ${formatPrice(subtotal() - reduction)}`;
-  const message = `¡Hola, Sweet Spot! 👋 Quiero hacer este pedido:\n\n${lines}\n\n${summary}\n\nNombre: ${form.get('name')}\nDirección: ${form.get('address')}\nNotas: ${form.get('notes') || 'Sin notas'}\n\n¿Me confirmás disponibilidad y forma de pago? ¡Gracias!`;
+  const [year, month, day] = form.get('deliveryDate').split('-');
+  const deliveryDate = new Date(Number(year), Number(month) - 1, Number(day)).toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' });
+  const deliveryTime = form.get('deliveryTime') || 'A coordinar dentro del horario de delivery';
+  const message = `¡Hola, Sweet Spot! 👋 Quiero hacer este pedido:\n\n${lines}\n\n${summary}\n\nNombre: ${form.get('name')}\nFecha de entrega solicitada: ${deliveryDate}\nHorario preferido: ${deliveryTime}\nDirección: ${form.get('address')}\nIndicaciones: ${form.get('notes') || 'Sin indicaciones adicionales'}\n\n¿Me confirmás disponibilidad y forma de pago? ¡Gracias!`;
   window.open(`https://wa.me/5491160261554?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
 });
 

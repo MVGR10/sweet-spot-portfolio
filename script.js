@@ -9,6 +9,7 @@ const products = [
   { id: 'chocotorta', name: 'Chocotorta', description: 'El clásico que nunca falla.', image: 'chocotorta.jpeg', price: 5000, discountEligible: true },
   { id: 'tiramisu', name: 'Tiramisú', description: 'Cremoso, suave y con cacao intenso.', image: 'tiramisu.jpeg', price: 4500, discountEligible: true },
   { id: 'cheesecake-frutos-rojos', name: 'Cheesecake de Frutos Rojos', description: 'Cremoso con una capa frutal irresistible.', image: 'cheesecake-frutos-rojos.jpeg', price: 7000, discountEligible: true },
+  { id: 'cadbury', name: 'Cadbury', description: 'Postre cremoso con chocolate Cadbury.', image: 'cadbury.png', price: 7000, discountEligible: true },
   { id: 'choco-pepito', name: 'Choco Pepito', description: 'Chocolate y pepitos en cada cucharada.', image: 'choco-pepito.jpeg', price: 6000, discountEligible: true },
   { id: 'choco-kinder', name: 'Choco Kinder', description: 'Chocolate cremoso para los más golosos.', image: 'choco-kinder.jpeg', price: 7000, discountEligible: true },
   { id: 'cheesecake-oreo', name: 'Cheesecake de Oreo', description: 'Base y topping de Oreo, con crema suave.', image: 'cheesecake-oreo.jpeg', price: 7000, discountEligible: true }

@@ -9,7 +9,7 @@ const products = [
   { id: 'chocotorta', name: 'Chocotorta', description: 'El clásico que nunca falla.', image: 'chocotorta.jpeg', price: 5000, discountEligible: true },
   { id: 'tiramisu', name: 'Tiramisú', description: 'Cremoso, suave y con cacao intenso.', image: 'tiramisu.jpeg', price: 4500, discountEligible: true },
   { id: 'cheesecake-frutos-rojos', name: 'Cheesecake de Frutos Rojos', description: 'Cremoso con una capa frutal irresistible.', image: 'cheesecake-frutos-rojos.jpeg', price: 7000, discountEligible: true },
-  { id: 'cadbury', name: 'Cadbury', description: 'Postre cremoso con chocolate Cadbury.', image: 'cadbury.png', price: 7000, discountEligible: true },
+  { id: 'cadbury', name: 'Cadbury', description: 'Cremoso con brownie para disfrutar bien frío.', image: 'cadbury.png', price: 7000, discountEligible: true },
   { id: 'choco-pepito', name: 'Choco Pepito', description: 'Chocolate y pepitos en cada cucharada.', image: 'choco-pepito.jpeg', price: 6000, discountEligible: true },
   { id: 'choco-kinder', name: 'Choco Kinder', description: 'Chocolate cremoso para los más golosos.', image: 'choco-kinder.jpeg', price: 7000, discountEligible: true },
   { id: 'cheesecake-oreo', name: 'Cheesecake de Oreo', description: 'Base y topping de Oreo, con crema suave.', image: 'cheesecake-oreo.jpeg', price: 7000, discountEligible: true }
@@ -22,14 +22,14 @@ const miniDonitas = [
 ];
 
 const tequenoPromos = [
-  { id: 'tequenos-media-sin-gaseosa', label: 'Media docena · 6 tequeños + salsa de ajo', price: 7000, soda: false },
-  { id: 'tequenos-media-con-gaseosa', label: 'Media docena · 6 tequeños + salsa de ajo + 1 lata', price: 9000, soda: true },
-  { id: 'tequenos-docena-sin-gaseosa', label: 'Docena · 12 tequeños + salsa de ajo', price: 12500, soda: false },
-  { id: 'tequenos-docena-con-gaseosa', label: 'Docena · 12 tequeños + salsa de ajo + 1 lata', price: 14000, soda: true },
+  { id: 'tequenos-media-sin-gaseosa', label: 'Media Docena · 6 Tequeños + Salsa de Ajo', price: 7000, soda: false },
+  { id: 'tequenos-media-con-gaseosa', label: 'Media Docena · 6 Tequeños + Salsa de Ajo + 1 Lata', price: 9000, soda: true },
+  { id: 'tequenos-docena-sin-gaseosa', label: 'Docena · 12 Tequeños + Salsa de Ajo', price: 12500, soda: false },
+  { id: 'tequenos-docena-con-gaseosa', label: 'Docena · 12 Tequeños + Salsa de Ajo + 1 Lata', price: 14000, soda: true },
   {
     id: 'tequenos-marquesa',
     type: 'marquesa',
-    label: 'Tequeños + gaseosa + marquesa',
+    label: 'Tequeños + Gaseosa + Marquesa',
     prices: {
       media: { 'dulce-leche': 13500, cookies: 13500, limon: 12000, chocolate: 13500 },
       docena: { 'dulce-leche': 16500, cookies: 16500, limon: 15500, chocolate: 17000 }
@@ -41,11 +41,11 @@ const tequenoPromos = [
       { value: 'chocolate', label: 'Chocolate', name: 'Marquesa de Chocolate' }
     ]
   },
-  { id: 'mini-tequenos-24-salsas', label: '24 mini tequeños + 2 salsas de ajo', price: 13500, soda: false },
+  { id: 'mini-tequenos-24-salsas', label: '24 Mini Tequeños + 2 Salsas de Ajo', price: 13500, soda: false },
   {
     id: 'mini-tequenos-marquesa',
     type: 'marquesa-mini',
-    label: '24 mini tequeños + 2 salsas de ajo + marquesa',
+    label: '24 Mini Tequeños + 2 Salsas de Ajo + Marquesa',
     flavors: [
       { value: 'dulce-leche', label: 'Dulce de Leche', name: 'Marquesa de Dulce de Leche', price: 18000 },
       { value: 'cookies', label: 'Cookies & Cream', name: 'Marquesa Cookies & Cream', price: 18000 },
@@ -75,6 +75,7 @@ const brownieChoicesEl = document.querySelector('#brownieChoices');
 const brownieCountEl = document.querySelector('#brownieCount');
 const brownieTotalEl = document.querySelector('#brownieTotal');
 const addBrowniesButton = document.querySelector('#addBrownies');
+const addBrowniePromoButton = document.querySelector('#addBrowniePromo');
 const miniDonitasEl = document.querySelector('#miniDonitasProducts');
 const tequenoPromosEl = document.querySelector('#tequenoPromos');
 const liquors750El = document.querySelector('#liquorProducts750');
@@ -112,7 +113,7 @@ function renderBrownieChoices() {
         <select data-brownie-sauce="${index}" aria-label="Salsa del brownie ${index + 1}"><option>Chocolate</option><option>Dulce de leche</option></select>
       </label>
       <label class="variant-label">Topping
-        <select data-brownie-topping="${index}" aria-label="Topping del brownie ${index + 1}"><option value="" selected disabled>Elegí un topping</option>${brownieToppings.map(topping => `<option value="${topping.value}">${topping.label} · ${formatPrice(topping.price)}</option>`).join('')}</select>
+        <select data-brownie-topping="${index}" aria-label="Topping del brownie ${index + 1}"><option value="" selected disabled>Elegí un topping</option>${brownieToppings.map(topping => `<option value="${topping.value}">${topping.label}</option>`).join('')}</select>
       </label>
     </article>`).join('');
   updateBrownieTotal();
@@ -140,6 +141,14 @@ function addBrowniesToCart() {
   renderCart();
   openCart();
 }
+function addBrowniePromoToCart() {
+  const key = 'brownie-promo-caja-5';
+  const existing = state.cart.find(item => item.key === key);
+  if (existing) existing.qty += 1;
+  else state.cart.push({ key, name: 'Promo de Brownies · Caja con 5 (uno de cada topping)', price: 17000, qty: 1, discountEligible: false });
+  renderCart();
+  openCart();
+}
 function renderMiniDonitas() { miniDonitasEl.innerHTML = miniDonitas.map(product => productCard(product)).join(''); }
 function renderTequenoPromos() {
   tequenoPromosEl.innerHTML = tequenoPromos.filter(product => !product.id.startsWith('mini-') || product.type === 'marquesa-mini').map(product => product.type === 'marquesa' ? `
@@ -147,14 +156,14 @@ function renderTequenoPromos() {
       <img src="promo-tequenos-marquesa.png" alt="Promo de tequeños con gaseosa y marquesa" loading="lazy" />
       <div class="tequeno-marquesa-content">
         <p class="eyebrow">PROMO CON MARQUESA</p>
-        <h3>Tequeños + gaseosa + marquesa</h3>
-        <p>Elegí media docena o docena, el sabor de la gaseosa y tu marquesa favorita.</p>
+        <h3>Tequeños + Gaseosa + Marquesa</h3>
+        <p>Elegí Media Docena o Docena, el sabor de la gaseosa y tu marquesa favorita.</p>
         <div class="tequeno-marquesa-controls">
-          <label class="variant-label">Cantidad de tequeños<select data-tequeno-size="${product.id}"><option value="media">Media docena</option><option value="docena">Docena</option></select></label>
+          <label class="variant-label">Cantidad de Tequeños<select data-tequeno-size="${product.id}"><option value="media">Media Docena</option><option value="docena">Docena</option></select></label>
           <label class="variant-label">Gaseosa<select data-tequeno-flavor="${product.id}"><option>Pepsi</option><option>7Up</option></select></label>
           <label class="variant-label">Marquesa<select data-tequeno-marquesa="${product.id}">${product.flavors.map(flavor => `<option value="${flavor.value}">${flavor.label}</option>`).join('')}</select></label>
           <strong class="price" data-tequeno-price="${product.id}">${formatPrice(product.prices.media['dulce-leche'])}</strong>
-          <button class="button button-primary" type="button" data-add-tequeno="${product.id}">Agregar promo</button>
+          <button class="button button-primary" type="button" data-add-tequeno="${product.id}">Agregar Promo</button>
         </div>
       </div>
     </article>` : product.type === 'marquesa-mini' ? `
@@ -162,20 +171,20 @@ function renderTequenoPromos() {
       <img src="promo-mini-tequenos-marquesa.png" alt="Promo de 24 mini tequeños con dos salsas y marquesa" loading="lazy" />
       <div class="tequeno-marquesa-content">
         <p class="eyebrow">COMBO ESPECIAL</p>
-        <h3>24 mini tequeños + 2 salsas + marquesa</h3>
+        <h3>24 Mini Tequeños + 2 Salsas + Marquesa</h3>
         <p>Sin gaseosa. Elegí el sabor de la marquesa.</p>
         <div class="tequeno-marquesa-controls tequeno-mini-marquesa-controls">
           <label class="variant-label">Marquesa<select data-tequeno-marquesa="${product.id}">${product.flavors.map(flavor => `<option value="${flavor.value}">${flavor.label}</option>`).join('')}</select></label>
           <strong class="price" data-tequeno-price="${product.id}">${formatPrice(product.flavors[0].price)}</strong>
-          <button class="button button-primary" type="button" data-add-tequeno="${product.id}">Agregar promo</button>
+          <button class="button button-primary" type="button" data-add-tequeno="${product.id}">Agregar Promo</button>
         </div>
       </div>
     </article>` : `
     <article class="tequeno-promo" data-tequeno-promo="${product.id}">
       <div><p class="eyebrow">${product.label.startsWith('Media') ? 'MEDIA DOCENA' : 'DOCENA'}</p><h3>${product.label}</h3></div>
       <div class="tequeno-promo-action">
-        ${product.soda ? `<label class="variant-label">Gaseosa incluida<select data-tequeno-flavor="${product.id}"><option>Pepsi</option><option>7Up</option></select></label>` : ''}
-        <label class="variant-label">Latas extra<select data-tequeno-extras="${product.id}">${Array.from({ length: 5 }, (_, count) => `<option value="${count}">${count} · +${formatPrice(count * 2000)}</option>`).join('')}</select></label>
+        ${product.soda ? `<label class="variant-label">Gaseosa Incluida<select data-tequeno-flavor="${product.id}"><option>Pepsi</option><option>7Up</option></select></label>` : ''}
+        <label class="variant-label">Latas Extra<select data-tequeno-extras="${product.id}">${Array.from({ length: 5 }, (_, count) => `<option value="${count}">${count} · +${formatPrice(count * 2000)}</option>`).join('')}</select></label>
         <strong class="price" data-tequeno-price="${product.id}">${formatPrice(product.price)}</strong>
         <button class="add" type="button" data-add-tequeno="${product.id}" aria-label="Agregar ${product.label} al carrito">+</button>
       </div>
@@ -253,7 +262,7 @@ function addTequenoPromo(id, button) {
     const flavor = product.flavors.find(item => item.value === row.querySelector(`[data-tequeno-marquesa="${id}"]`).value);
     const name = product.type === 'marquesa-mini'
       ? `${product.label} · ${flavor.name}`
-      : `${size === 'media' ? 'Media docena · 6 tequeños' : 'Docena · 12 tequeños'} + gaseosa ${soda} + ${flavor.name}`;
+      : `${size === 'media' ? 'Media Docena · 6 Tequeños' : 'Docena · 12 Tequeños'} + Gaseosa ${soda} + ${flavor.name}`;
     const price = product.type === 'marquesa-mini' ? flavor.price : product.prices[size][flavor.value];
     const key = product.type === 'marquesa-mini' ? `${id}-${flavor.value}` : `${id}-${size}-${soda.toLowerCase()}-${flavor.value}`;
     const existing = state.cart.find(item => item.key === key);
@@ -294,6 +303,7 @@ document.querySelector('#tequenos').addEventListener('click', event => {
 brownieCountEl.addEventListener('change', renderBrownieChoices);
 brownieChoicesEl.addEventListener('change', updateBrownieTotal);
 addBrowniesButton.addEventListener('click', addBrowniesToCart);
+addBrowniePromoButton.addEventListener('click', addBrowniePromoToCart);
 tequenoPromosEl.addEventListener('change', event => {
   if (event.target.matches('[data-tequeno-extras], [data-tequeno-size], [data-tequeno-marquesa]')) updateTequenoPromoRow(event.target.closest('[data-tequeno-promo]'));
 });

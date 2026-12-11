@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=2" />
+    <link rel="stylesheet" href="styles.css?v=3" />
   </head>
   <body>
     <header class="header">
@@ -33,7 +33,7 @@
           <p class="eyebrow">POSTRES FRÍOS</p>
           <h1>Hechos para <em>Compartir</em></h1>
           <p class="hero-aside">(o no)</p>
-          <p class="lead">Marquesas, cheesecakes, brownies, tequeños, minidonitas y licores artesanales.</p>
+          <p class="lead">Marquesas, Cheesecakes, Tequeños, Minidonitas, Brownies y Licores Artesanales.</p>
           <div class="hero-actions" aria-label="Elegí una categoría">
             <a class="button button-primary" href="#menu">Postres</a>
             <a class="button button-secondary" href="#brownies">Brownies</a>
@@ -75,6 +75,15 @@
             <div class="brownies-total"><strong class="price" id="brownieTotal">Elegí un topping para cada brownie</strong><button class="button button-primary" id="addBrownies" type="button" disabled>Agregar brownies</button></div>
           </div>
         </div>
+        <article class="brownie-promo">
+          <img src="brownies.png" alt="Caja promocional con cinco brownies, uno de cada topping" loading="lazy" />
+          <div class="brownie-promo-copy">
+            <p class="eyebrow">PROMO DE BROWNIES</p>
+            <h3>¡Promo de Brownies! 🍫</h3>
+            <p>Caja con 5, uno de cada topping: Cubanito, Rocklets, Oreo, Kinder y chips de chocolate.</p>
+            <div class="brownie-promo-footer"><strong class="price">$17.000</strong><button class="button button-primary" id="addBrowniePromo" type="button">Agregar</button></div>
+          </div>
+        </article>
       </section>
 
       <section class="tequeno-section" id="tequenos">
@@ -172,6 +181,6 @@
     </div>
 
     <footer>Sweet Spot · Postres fríos hechos para compartir (o no)</footer>
-    <script src="script.js?v=12"></script>
+    <script src="script.js?v=13"></script>
   </body>
 </html>

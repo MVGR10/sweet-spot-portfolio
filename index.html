@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=4" />
+    <link rel="stylesheet" href="styles.css?v=6" />
   </head>
   <body>
     <header class="header">
@@ -19,6 +19,7 @@
         <a href="#brownies">Brownies</a>
         <a href="#tequenos">Tequeños</a>
         <a href="#licores">Licores</a>
+        <a href="#encargos">Pedidos por encargo</a>
         <a href="#como-pedir">Cómo pedir</a>
       </nav>
       <button class="cart-toggle" id="cartToggle" aria-label="Abrir carrito">
@@ -40,6 +41,7 @@
             <a class="button button-secondary" href="#licores">Licores</a>
             <a class="button button-primary" href="#tequenos">Tequeños</a>
           </div>
+          <a class="button button-primary special-order-cta" href="#encargos">Pedidos por encargo</a>
         </div>
       </section>
 
@@ -149,7 +151,34 @@
           <li><span>02</span><p>Sumalos al carrito, elegí las opciones disponibles y completá tus datos de entrega.</p></li>
           <li><span>03</span><p>Enviá el pedido por WhatsApp para confirmar disponibilidad y coordinar la entrega.</p></li>
         </ol>
-        <div class="delivery-hours"><strong>Horarios de delivery</strong><span>Lunes a viernes: 18:30–23:30</span><span>Sábados y domingos: 10:00–23:30</span></div>
+      </section>
+
+      <section class="special-orders" id="encargos">
+        <div class="section-heading">
+          <div><p class="eyebrow">¿LO NECESITÁS PARA OTRO DÍA?</p><h2>Pedidos por encargo</h2></div>
+        </div>
+        <div class="special-orders-layout">
+          <div class="special-orders-info">
+            <p>Para encargos con anticipación o varias promos. Contanos qué querés, cuántos necesitás y para cuándo; coordinamos los detalles por WhatsApp.</p>
+            <div class="delivery-hours"><strong>Horarios de delivery</strong><span>Lunes a viernes: 18:30–23:30</span><span>Sábados y domingos: 10:00–23:30</span></div>
+          </div>
+          <form class="special-order-form" id="specialOrderForm">
+            <label>Tu nombre<input required name="name" placeholder="¿Cómo te llamás?" /></label>
+            <label>¿Qué querés encargar?<textarea required name="items" rows="3" placeholder="Ej.: 3 promos de 24 mini tequeños con 2 salsas de ajo"></textarea></label>
+            <div class="special-order-date-row">
+              <label>Fecha de entrega<input required type="date" name="deliveryDate" /></label>
+              <label>Horario preferido (opcional)<input type="time" name="deliveryTime" /><small class="special-time-hint">Elegí una hora dentro del horario de delivery.</small></label>
+            </div>
+            <label>Dirección de entrega<input required name="address" placeholder="Calle, número y localidad" /></label>
+            <label>Indicaciones (opcional)<textarea name="notes" rows="2" placeholder="Timbre, referencia para llegar u otra aclaración..."></textarea></label>
+            <label>¿El encargo incluye licores?
+              <select name="includesLiquor" id="specialIncludesLiquor"><option value="no">No</option><option value="si">Sí</option></select>
+            </label>
+            <label class="special-age-confirm" id="specialAgeConfirmWrap" hidden><span><input type="checkbox" name="ageConfirmed" /> Confirmo que soy mayor de 18 años.</span></label>
+            <p class="special-order-note">La fecha y el horario quedan sujetos a confirmación por WhatsApp.</p>
+            <button class="button button-primary" type="submit">Consultar mi encargo por WhatsApp</button>
+          </form>
+        </div>
       </section>
     </main>
 
@@ -162,11 +191,8 @@
       <div class="cart-summary" id="cartSummary"></div>
       <form class="checkout" id="checkoutForm">
         <label>Tu nombre<input required name="name" placeholder="¿Cómo te llamás?" /></label>
-        <label>Fecha de entrega<input required type="date" name="deliveryDate" /></label>
-        <label>Horario preferido (opcional)<input type="time" name="deliveryTime" /><small id="deliveryTimeHint">Lunes a viernes: 18:30–23:30 · Sábados y domingos: 10:00–23:30</small></label>
         <label>Dirección de entrega<input required name="address" placeholder="Calle, número y localidad" /></label>
-        <label>Indicaciones del pedido <textarea name="notes" rows="2" placeholder="Ej.: timbre 2B, referencia para llegar, preferencias..."></textarea></label>
-        <p class="checkout-hint">La fecha y el horario quedan sujetos a confirmación por WhatsApp.</p>
+        <label>Indicaciones (opcional)<textarea name="notes" rows="2" placeholder="Ej.: timbre 2B, referencia para llegar..."></textarea></label>
         <button class="button button-primary" type="submit">Enviar pedido por WhatsApp <span aria-hidden="true">↗</span></button>
       </form>
     </aside>
@@ -185,6 +211,6 @@
     </div>
 
     <footer>Sweet Spot · Postres fríos hechos para compartir (o no)</footer>
-    <script src="script.js?v=14"></script>
+    <script src="script.js?v=16"></script>
   </body>
 </html>

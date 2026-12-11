@@ -56,10 +56,10 @@ const tequenoPromos = [
 ];
 
 const liquors750 = [
-  { id: 'baileys-750', name: 'Baileys Artesanal', description: 'Botella grande de 750 ml.', image: 'licor-baileys.png', options: [{ label: '1 botella · 750 ml', price: 14000 }, { label: '2 botellas · 750 ml c/u', price: 26000 }] },
-  { id: 'ponche-crema-750', name: 'Ponche Crema', description: 'Tradicional venezolano, ideal para disfrutar bien frío.', image: 'ponche-grande-2026.png', options: [{ label: '1 botella · 750 ml', price: 12000 }, { label: '2 botellas · 750 ml c/u', price: 22000 }] },
-  { id: 'miche-durazno-750', name: 'Miche Andino de Durazno', description: 'Licor artesanal sabor durazno.', image: 'licor-miche-andino.png', options: [{ label: '1 botella · 750 ml', price: 13000 }, { label: '2 botellas · 750 ml c/u', price: 25000 }] },
-  { id: 'miche-frutilla-750', name: 'Miche Andino de Frutilla', description: 'Licor artesanal sabor frutilla.', image: 'licor-miche-andino.png', options: [{ label: '1 botella · 750 ml', price: 14000 }, { label: '2 botellas · 750 ml c/u', price: 26000 }] }
+  { id: 'baileys-750', name: 'Baileys Artesanal', description: 'Botella grande de 750 ml.', image: 'baileys-750.png', options: [{ label: '1 botella · 750 ml', price: 14000 }, { label: '2 botellas · 750 ml c/u', price: 26000 }] },
+  { id: 'ponche-crema-750', name: 'Ponche Crema', description: 'Tradicional venezolano, ideal para disfrutar bien frío.', image: 'ponche-crema-750.png', options: [{ label: '1 botella · 750 ml', price: 12000 }, { label: '2 botellas · 750 ml c/u', price: 22000 }] },
+  { id: 'miche-durazno-750', name: 'Miche Andino de Durazno', description: 'Licor artesanal sabor durazno.', image: 'miche-durazno-750.png', options: [{ label: '1 botella · 750 ml', price: 13000 }, { label: '2 botellas · 750 ml c/u', price: 25000 }] },
+  { id: 'miche-frutilla-750', name: 'Miche Andino de Frutilla', description: 'Licor artesanal sabor frutilla.', image: 'miche-frutilla-750.png', options: [{ label: '1 botella · 750 ml', price: 14000 }, { label: '2 botellas · 750 ml c/u', price: 26000 }] }
 ];
 const liquors350 = [
   { id: 'baileys-350', name: 'Baileys Artesanal', description: 'Presentación chica de 350 ml.', image: 'baileys-350.png', options: [{ label: '1 botella · 350 ml', price: 7000 }, { label: '2 botellas · 350 ml c/u', price: 13000 }] },
@@ -324,35 +324,53 @@ document.querySelector('#openAgeGate').addEventListener('click', () => { ageGate
 document.querySelector('#confirmAge').addEventListener('click', () => { ageGate.classList.remove('open'); ageGate.setAttribute('aria-hidden', 'true'); document.querySelector('#liquor750Group').hidden = false; document.querySelector('#liquor350Group').hidden = false; renderLiquors(); document.querySelector('#licores').scrollIntoView({ behavior: 'smooth' }); });
 document.querySelector('#declineAge').addEventListener('click', () => { ageGate.classList.remove('open'); ageGate.setAttribute('aria-hidden', 'true'); });
 
-const deliveryDateInput = document.querySelector('#checkoutForm [name="deliveryDate"]');
-const deliveryTimeInput = document.querySelector('#checkoutForm [name="deliveryTime"]');
-const today = new Date();
-deliveryDateInput.min = [today.getFullYear(), String(today.getMonth() + 1).padStart(2, '0'), String(today.getDate()).padStart(2, '0')].join('-');
-function updateDeliveryTimeRange() {
-  if (!deliveryDateInput.value) {
-    deliveryTimeInput.removeAttribute('min');
-    deliveryTimeInput.max = '23:30';
-    return;
-  }
-  const [year, month, day] = deliveryDateInput.value.split('-').map(Number);
-  const weekday = new Date(year, month - 1, day).getDay();
-  deliveryTimeInput.min = weekday === 0 || weekday === 6 ? '10:00' : '18:30';
-  deliveryTimeInput.max = '23:30';
-  if (deliveryTimeInput.value && (deliveryTimeInput.value < deliveryTimeInput.min || deliveryTimeInput.value > deliveryTimeInput.max)) deliveryTimeInput.value = '';
-}
-deliveryDateInput.addEventListener('change', updateDeliveryTimeRange);
-updateDeliveryTimeRange();
-
 document.querySelector('#checkoutForm').addEventListener('submit', event => {
   event.preventDefault();
   const form = new FormData(event.currentTarget);
   const lines = state.cart.map(item => `• ${item.qty} × ${item.name} — ${formatPrice(item.price * item.qty)}`).join('\n');
   const reduction = discount();
   const summary = `Subtotal: ${formatPrice(subtotal())}${reduction ? `\nDescuento 5%: -${formatPrice(reduction)}` : ''}\nTotal: ${formatPrice(subtotal() - reduction)}`;
+  const message = `¡Hola, Sweet Spot! 👋 Quiero hacer este pedido:\n\n${lines}\n\n${summary}\n\nNombre: ${form.get('name')}\nDirección: ${form.get('address')}\nIndicaciones: ${form.get('notes') || 'Sin indicaciones adicionales'}\n\n¿Me confirmás disponibilidad y forma de pago? ¡Gracias!`;
+  window.open(`https://wa.me/5491160261554?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+});
+
+const specialOrderForm = document.querySelector('#specialOrderForm');
+const specialDeliveryDate = specialOrderForm.querySelector('[name="deliveryDate"]');
+const specialDeliveryTime = specialOrderForm.querySelector('[name="deliveryTime"]');
+const localToday = new Date();
+specialDeliveryDate.min = [localToday.getFullYear(), String(localToday.getMonth() + 1).padStart(2, '0'), String(localToday.getDate()).padStart(2, '0')].join('-');
+function updateSpecialOrderTimeRange() {
+  if (!specialDeliveryDate.value) {
+    specialDeliveryTime.removeAttribute('min');
+    specialDeliveryTime.max = '23:30';
+    return;
+  }
+  const [year, month, day] = specialDeliveryDate.value.split('-').map(Number);
+  const weekday = new Date(year, month - 1, day).getDay();
+  specialDeliveryTime.min = weekday === 0 || weekday === 6 ? '10:00' : '18:30';
+  specialDeliveryTime.max = '23:30';
+  if (specialDeliveryTime.value && (specialDeliveryTime.value < specialDeliveryTime.min || specialDeliveryTime.value > specialDeliveryTime.max)) specialDeliveryTime.value = '';
+}
+specialDeliveryDate.addEventListener('change', updateSpecialOrderTimeRange);
+updateSpecialOrderTimeRange();
+
+const specialIncludesLiquor = document.querySelector('#specialIncludesLiquor');
+const specialAgeWrap = document.querySelector('#specialAgeConfirmWrap');
+const specialAgeCheckbox = specialOrderForm.querySelector('[name="ageConfirmed"]');
+specialIncludesLiquor.addEventListener('change', () => {
+  const includesLiquor = specialIncludesLiquor.value === 'si';
+  specialAgeWrap.hidden = !includesLiquor;
+  specialAgeCheckbox.required = includesLiquor;
+  if (!includesLiquor) specialAgeCheckbox.checked = false;
+});
+
+specialOrderForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const form = new FormData(event.currentTarget);
   const [year, month, day] = form.get('deliveryDate').split('-');
   const deliveryDate = new Date(Number(year), Number(month) - 1, Number(day)).toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' });
   const deliveryTime = form.get('deliveryTime') || 'A coordinar dentro del horario de delivery';
-  const message = `¡Hola, Sweet Spot! 👋 Quiero hacer este pedido:\n\n${lines}\n\n${summary}\n\nNombre: ${form.get('name')}\nFecha de entrega solicitada: ${deliveryDate}\nHorario preferido: ${deliveryTime}\nDirección: ${form.get('address')}\nIndicaciones: ${form.get('notes') || 'Sin indicaciones adicionales'}\n\n¿Me confirmás disponibilidad y forma de pago? ¡Gracias!`;
+  const message = `¡Hola, Sweet Spot! 👋 Quiero consultar un pedido por encargo:\n\nNombre: ${form.get('name')}\nPedido: ${form.get('items')}\nFecha solicitada: ${deliveryDate}\nHorario preferido: ${deliveryTime}\nDirección: ${form.get('address')}\nIndicaciones: ${form.get('notes') || 'Sin indicaciones adicionales'}\nIncluye licores: ${form.get('includesLiquor') === 'si' ? 'Sí, confirmo que soy mayor de 18 años' : 'No'}\n\n¿Me confirmás disponibilidad y el total? ¡Gracias!`;
   window.open(`https://wa.me/5491160261554?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
 });
 

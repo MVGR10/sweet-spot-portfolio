@@ -3,19 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Sweet Spot — postres fríos, tequeños, minidonitas y licores artesanales." />
+    <meta name="description" content="Sweet Spot — postres fríos, brownies, tequeños, minidonitas y licores artesanales." />
     <title>Sweet Spot | Menú artesanal</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23601f3d'/%3E%3Cpath d='M15 40c7-22 27-22 34 0' fill='none' stroke='%23ffd9e7' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='25' r='7' fill='%23ff7fac'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=2" />
   </head>
   <body>
     <header class="header">
       <a class="brand" href="#inicio" aria-label="Sweet Spot, inicio"><img src="sweet-spot-logo.png" alt="Sweet Spot, postres fríos" /></a>
       <nav aria-label="Navegación principal">
         <a href="#menu">Menú</a>
+        <a href="#brownies">Brownies</a>
         <a href="#tequenos">Tequeños</a>
         <a href="#licores">Licores</a>
         <a href="#como-pedir">Cómo pedir</a>
@@ -32,9 +33,10 @@
           <p class="eyebrow">POSTRES FRÍOS</p>
           <h1>Hechos para <em>Compartir</em></h1>
           <p class="hero-aside">(o no)</p>
-          <p class="lead">Marquesas, cheesecakes, tequeños, minidonitas y licores artesanales.</p>
+          <p class="lead">Marquesas, cheesecakes, brownies, tequeños, minidonitas y licores artesanales.</p>
           <div class="hero-actions" aria-label="Elegí una categoría">
             <a class="button button-primary" href="#menu">Postres</a>
+            <a class="button button-secondary" href="#brownies">Brownies</a>
             <a class="button button-secondary" href="#licores">Licores</a>
             <a class="button button-primary" href="#tequenos">Tequeños</a>
           </div>
@@ -50,6 +52,29 @@
           <p class="discount">Llevando más de 3 postres tenés <strong>5% OFF</strong></p>
         </div>
         <div class="products" id="products"></div>
+      </section>
+
+      <section class="brownies-section" id="brownies">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">RECIÉN HECHOS</p>
+            <h2>Brownies</h2>
+          </div>
+          <p class="discount">Brownies individuales con salsa y topping a elección. Podés combinar hasta 5 en un pedido.</p>
+        </div>
+        <div class="brownies-layout">
+          <figure class="brownies-art"><img src="brownies.png" alt="Brownies individuales con toppings a elección" loading="lazy" /></figure>
+          <div class="brownies-configurator">
+            <label class="variant-label brownies-quantity">Cantidad de brownies
+              <select id="brownieCount" aria-label="Cantidad de brownies">
+                <option value="1">1 brownie</option><option value="2">2 brownies</option><option value="3">3 brownies</option><option value="4">4 brownies</option><option value="5">5 brownies</option>
+              </select>
+            </label>
+            <p class="brownies-hint">Elegí salsa y topping para cada brownie. Cubanito, Rocklets, Oreo y chips de chocolate: $3.500 c/u. Kinder: $4.000.</p>
+            <div class="brownie-choices" id="brownieChoices"></div>
+            <div class="brownies-total"><strong class="price" id="brownieTotal">Elegí un topping para cada brownie</strong><button class="button button-primary" id="addBrownies" type="button" disabled>Agregar brownies</button></div>
+          </div>
+        </div>
       </section>
 
       <section class="tequeno-section" id="tequenos">
@@ -147,6 +172,6 @@
     </div>
 
     <footer>Sweet Spot · Postres fríos hechos para compartir (o no)</footer>
-    <script src="script.js?v=11"></script>
+    <script src="script.js?v=12"></script>
   </body>
 </html>

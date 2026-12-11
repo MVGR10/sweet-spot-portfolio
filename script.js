@@ -71,6 +71,10 @@ const liquors = [...liquors750, ...liquors350];
 
 const state = { cart: [] };
 const productsEl = document.querySelector('#products');
+const brownieChoicesEl = document.querySelector('#brownieChoices');
+const brownieCountEl = document.querySelector('#brownieCount');
+const brownieTotalEl = document.querySelector('#brownieTotal');
+const addBrowniesButton = document.querySelector('#addBrownies');
 const miniDonitasEl = document.querySelector('#miniDonitasProducts');
 const tequenoPromosEl = document.querySelector('#tequenoPromos');
 const liquors750El = document.querySelector('#liquorProducts750');
@@ -92,6 +96,50 @@ function productCard(product, isLiquor = false) {
   </article>`;
 }
 function renderProducts() { productsEl.innerHTML = products.map(product => productCard(product)).join(''); }
+const brownieToppings = [
+  { value: 'cubanito', label: 'Cubanito', price: 3500 },
+  { value: 'rocklets', label: 'Rocklets', price: 3500 },
+  { value: 'oreo', label: 'Oreo', price: 3500 },
+  { value: 'kinder', label: 'Kinder', price: 4000 },
+  { value: 'chips', label: 'Chips de chocolate', price: 3500 }
+];
+function renderBrownieChoices() {
+  const count = Number(brownieCountEl.value);
+  brownieChoicesEl.innerHTML = Array.from({ length: count }, (_, index) => `
+    <article class="brownie-choice">
+      <h3>Brownie ${index + 1}</h3>
+      <label class="variant-label">Salsa
+        <select data-brownie-sauce="${index}" aria-label="Salsa del brownie ${index + 1}"><option>Chocolate</option><option>Dulce de leche</option></select>
+      </label>
+      <label class="variant-label">Topping
+        <select data-brownie-topping="${index}" aria-label="Topping del brownie ${index + 1}"><option value="" selected disabled>Elegí un topping</option>${brownieToppings.map(topping => `<option value="${topping.value}">${topping.label} · ${formatPrice(topping.price)}</option>`).join('')}</select>
+      </label>
+    </article>`).join('');
+  updateBrownieTotal();
+}
+function updateBrownieTotal() {
+  const selections = Array.from(brownieChoicesEl.querySelectorAll('[data-brownie-topping]'));
+  const total = selections.reduce((sum, select) => sum + (brownieToppings.find(topping => topping.value === select.value)?.price || 0), 0);
+  const complete = selections.length > 0 && selections.every(select => select.value);
+  brownieTotalEl.textContent = complete ? formatPrice(total) : 'Elegí un topping para cada brownie';
+  addBrowniesButton.disabled = !complete;
+  addBrowniesButton.textContent = complete ? `Agregar ${selections.length} ${selections.length === 1 ? 'brownie' : 'brownies'} · ${formatPrice(total)}` : 'Agregar brownies';
+}
+function addBrowniesToCart() {
+  const choices = Array.from(brownieChoicesEl.querySelectorAll('.brownie-choice'));
+  choices.forEach((choice, index) => {
+    const sauce = choice.querySelector(`[data-brownie-sauce="${index}"]`).value;
+    const toppingValue = choice.querySelector(`[data-brownie-topping="${index}"]`).value;
+    const topping = brownieToppings.find(item => item.value === toppingValue);
+    const key = `brownie-${sauce.toLowerCase().replaceAll(' ', '-')}-${topping.value}`;
+    const name = `Brownie · Salsa de ${sauce} · Topping ${topping.label}`;
+    const existing = state.cart.find(item => item.key === key);
+    if (existing) existing.qty += 1;
+    else state.cart.push({ key, name, price: topping.price, qty: 1, discountEligible: true });
+  });
+  renderCart();
+  openCart();
+}
 function renderMiniDonitas() { miniDonitasEl.innerHTML = miniDonitas.map(product => productCard(product)).join(''); }
 function renderTequenoPromos() {
   tequenoPromosEl.innerHTML = tequenoPromos.filter(product => !product.id.startsWith('mini-') || product.type === 'marquesa-mini').map(product => product.type === 'marquesa' ? `
@@ -243,6 +291,9 @@ document.querySelector('#tequenos').addEventListener('click', event => {
   const button = event.target.closest('[data-add-tequeno]');
   if (button) addTequenoPromo(button.dataset.addTequeno, button);
 });
+brownieCountEl.addEventListener('change', renderBrownieChoices);
+brownieChoicesEl.addEventListener('change', updateBrownieTotal);
+addBrowniesButton.addEventListener('click', addBrowniesToCart);
 tequenoPromosEl.addEventListener('change', event => {
   if (event.target.matches('[data-tequeno-extras], [data-tequeno-size], [data-tequeno-marquesa]')) updateTequenoPromoRow(event.target.closest('[data-tequeno-promo]'));
 });
@@ -274,6 +325,7 @@ document.querySelector('#checkoutForm').addEventListener('submit', event => {
 });
 
 renderProducts();
+renderBrownieChoices();
 renderMiniDonitas();
 renderTequenoPromos();
 renderCart();

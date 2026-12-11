@@ -60,3 +60,19 @@ footer { padding:28px; text-align:center; color:var(--muted); font-size:.86rem; 
 @media (max-width:520px) { .hero-actions { gap:8px; }.hero-actions .button { padding:12px 8px; font-size:.86rem; }.hero h1 { font-size:clamp(2.5rem,11vw,3.5rem); }.hero .lead { font-size:1rem; } }
 @media (max-width:760px) { .tequeno-marquesa-promo { grid-template-columns:1fr; gap:14px; }.tequeno-marquesa-promo > img { width:min(100%,280px); max-height:300px; margin-inline:auto; }.tequeno-marquesa-controls { grid-template-columns:repeat(2,minmax(0,1fr)); }.tequeno-marquesa-controls .button { grid-column:2; } }
 @media (max-width:520px) { .tequeno-marquesa-controls { grid-template-columns:1fr; }.tequeno-marquesa-controls .button { grid-column:auto; } }
+.brownies-section { padding:92px clamp(24px,7vw,112px); background:linear-gradient(135deg,#fff4ef,#ffe0e4); }
+.brownies-layout { display:grid; grid-template-columns:minmax(240px,.9fr) minmax(0,1.1fr); align-items:start; gap:30px; }
+.brownies-art { margin:0; overflow:hidden; border:1px solid var(--line); border-radius:22px; background:white; box-shadow:0 10px 28px rgba(91,30,55,.08); }
+.brownies-art img { display:block; width:100%; height:auto; max-height:600px; object-fit:contain; }
+.brownies-configurator { padding:24px; border:1px solid var(--line); border-radius:22px; background:rgba(255,255,255,.92); box-shadow:0 10px 28px rgba(91,30,55,.06); }
+.brownies-quantity { max-width:240px; font-size:.84rem; }
+.brownies-quantity select,.brownie-choice select { width:100%; max-width:none; min-height:42px; border:1px solid var(--line); border-radius:9px; background:white; color:var(--ink); padding:8px 10px; font-size:.9rem; }
+.brownies-hint { margin:16px 0; color:var(--muted); line-height:1.5; }
+.brownie-choices { display:grid; gap:11px; }
+.brownie-choice { display:grid; grid-template-columns:minmax(100px,.55fr) minmax(130px,.8fr) minmax(170px,1.1fr); align-items:end; gap:12px; padding:14px; border:1px solid var(--line); border-radius:14px; background:#fffaf7; }
+.brownie-choice h3 { align-self:center; margin:0; color:var(--wine-deep); font:700 1.08rem "Playfair Display",serif; }
+.brownies-total { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; margin-top:20px; }
+.brownies-total .price { font-size:1.15rem; }
+.brownies-total button:disabled { opacity:.55; cursor:not-allowed; }
+@media (max-width:760px) { .brownies-section { padding:62px 22px; }.brownies-layout { grid-template-columns:1fr; gap:18px; }.brownies-art { max-width:480px; margin-inline:auto; }.brownies-art img { max-height:420px; }.brownies-configurator { padding:18px; }.brownie-choice { grid-template-columns:1fr 1fr; }.brownie-choice h3 { grid-column:1/-1; } }
+@media (max-width:520px) { .brownie-choice { grid-template-columns:1fr; }.brownie-choice h3 { grid-column:auto; }.brownies-total { align-items:stretch; flex-direction:column; }.brownies-total button { width:100%; }.hero-actions .button { padding-inline:7px; font-size:.78rem; } }

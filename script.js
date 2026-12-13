@@ -17,8 +17,8 @@ const products = [
 
 const miniDonitas = [
   { id: 'mini-donitas-choco', name: 'Mini Donitas con Chocolate', description: 'Elegí media docena o docena. No participa del 5% OFF.', image: 'mini-donitas-choco.jpeg', options: [{ label: 'Media docena', price: 2700 }, { label: 'Docena', price: 4000 }], discountEligible: false },
-  { id: 'mini-donitas-dulce-leche', name: 'Mini Donitas con Dulce de Leche', description: 'Elegí media docena o docena. No participa del 5% OFF.', image: 'mini-donitas-dulce-leche.jpeg', options: [{ label: 'Media docena', price: 2900 }, { label: 'Docena', price: 4200 }], discountEligible: false },
-  { id: 'mini-donitas-limon', name: 'Mini Donitas con Glaseado de Limón', description: 'Elegí media docena o docena. No participa del 5% OFF.', image: 'mini-donitas-dulce-leche.jpeg', options: [{ label: 'Media docena', price: 2600 }, { label: 'Docena', price: 3700 }], discountEligible: false }
+  { id: 'mini-donitas-dulce-leche', name: 'Mini Donitas con Dulce de Leche', description: 'Elegí media docena o docena. No participa del 5% OFF.', image: 'mini-donitas-dulce.png', options: [{ label: 'Media docena', price: 2900 }, { label: 'Docena', price: 4200 }], discountEligible: false },
+  { id: 'mini-donitas-limon', name: 'Mini Donitas con Glaseado de Limón', description: 'Elegí media docena o docena. No participa del 5% OFF.', image: 'mini-donitas-limon.png', options: [{ label: 'Media docena', price: 2600 }, { label: 'Docena', price: 3700 }], discountEligible: false }
 ];
 
 const tequenoPromos = [
@@ -64,8 +64,8 @@ const liquors750 = [
 const liquors350 = [
   { id: 'baileys-350', name: 'Baileys Artesanal', description: 'Presentación chica de 350 ml.', image: 'baileys-350.png', options: [{ label: '1 botella · 350 ml', price: 7000 }, { label: '2 botellas · 350 ml c/u', price: 13000 }] },
   { id: 'ponche-crema-350', name: 'Ponche Crema', description: 'Tradicional venezolano en botella de 350 ml.', image: 'ponche-chico-2026.png', options: [{ label: '1 botella · 350 ml', price: 7000 }, { label: '2 botellas · 350 ml c/u', price: 13000 }] },
-  { id: 'miche-durazno-350', name: 'Miche Andino de Durazno', description: 'Licor artesanal sabor durazno, 350 ml.', image: 'miche-350.png', options: [{ label: '1 botella · 350 ml', price: 6000 }, { label: '2 botellas · 350 ml c/u', price: 11000 }] },
-  { id: 'miche-frutilla-350', name: 'Miche Andino de Frutilla', description: 'Licor artesanal sabor frutilla, 350 ml.', image: 'miche-350.png', options: [{ label: '1 botella · 350 ml', price: 7000 }, { label: '2 botellas · 350 ml c/u', price: 13000 }] }
+  { id: 'miche-durazno-350', name: 'Miche Andino de Durazno', description: 'Licor artesanal sabor durazno, 350 ml.', image: 'miche-durazno-350.png', options: [{ label: '1 botella · 350 ml', price: 6000 }, { label: '2 botellas · 350 ml c/u', price: 11000 }] },
+  { id: 'miche-frutilla-350', name: 'Miche Andino de Frutilla', description: 'Licor artesanal sabor frutilla, 350 ml.', image: 'miche-frutilla-350.png', options: [{ label: '1 botella · 350 ml', price: 7000 }, { label: '2 botellas · 350 ml c/u', price: 13000 }] }
 ];
 const liquors = [...liquors750, ...liquors350];
 

@@ -145,7 +145,7 @@ function addBrowniePromoToCart() {
   const key = 'brownie-promo-caja-5';
   const existing = state.cart.find(item => item.key === key);
   if (existing) existing.qty += 1;
-  else state.cart.push({ key, name: 'Promo de Brownies · Caja con 5 (uno de cada topping)', price: 17000, qty: 1, discountEligible: false });
+  else state.cart.push({ key, name: 'Promo de Brownies · Caja con 5 (uno de cada topping)', price: 15000, qty: 1, discountEligible: false });
   renderCart();
   openCart();
 }

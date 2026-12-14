@@ -153,7 +153,7 @@ function renderMiniDonitas() { miniDonitasEl.innerHTML = miniDonitas.map(product
 function renderTequenoPromos() {
   tequenoPromosEl.innerHTML = tequenoPromos.filter(product => !product.id.startsWith('mini-') || product.type === 'marquesa-mini').map(product => product.type === 'marquesa' ? `
     <article class="tequeno-marquesa-promo" data-tequeno-promo="${product.id}">
-      <img src="promo-tequenos-marquesa.png" alt="Promo de tequeños con gaseosa y marquesa" loading="lazy" />
+      <img src="promo-tequenos-marquesa-new.jpg" alt="Promo de tequeños con gaseosa y marquesa" loading="lazy" />
       <div class="tequeno-marquesa-content">
         <p class="eyebrow">PROMO CON MARQUESA</p>
         <h3>Tequeños + Gaseosa + Marquesa</h3>
@@ -168,7 +168,7 @@ function renderTequenoPromos() {
       </div>
     </article>` : product.type === 'marquesa-mini' ? `
     <article class="tequeno-marquesa-promo tequeno-mini-marquesa-promo" data-tequeno-promo="${product.id}">
-      <img src="promo-mini-tequenos-marquesa.png" alt="Promo de 24 mini tequeños con dos salsas y marquesa" loading="lazy" />
+      <img src="promo-mini-tequenos-marquesa-new.jpg" alt="Promo de 24 mini tequeños con dos salsas y marquesa" loading="lazy" />
       <div class="tequeno-marquesa-content">
         <p class="eyebrow">COMBO ESPECIAL</p>
         <h3>24 Mini Tequeños + 2 Salsas + Marquesa</h3>
